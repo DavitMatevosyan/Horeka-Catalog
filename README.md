@@ -6,8 +6,7 @@ A static catalog site (GitHub Pages) for showing hotel and restaurant managers w
 **Restaurant:** dinnerware, cutlery, glassware
 
 ## Features
-- Product pages laid out like a premium product sheet: gallery, details row (material, size, weight, customization, MOQ), price box, "add to request".
-- **Logo preview:** type a hotel name (4 logo styles, 6 colours) or upload a PNG/SVG logo, and it appears on the product photo. Drag it to move it, and use the slider to resize it. Settings are remembered in the browser.
+- Product pages laid out like a premium product sheet: a wide photo gallery, a details row (material, size, weight, customization, care), a price box (currently "Price TBD") and an "add to request" button.
 - **Request list:** managers collect products with quantities and logo/unmarked options, then send the list by email or WhatsApp, copy it, or print it to PDF.
 - Search, category filters (logo / unmarked / eco), mobile layout, print styles.
 
@@ -15,9 +14,13 @@ A static catalog site (GitHub Pages) for showing hotel and restaurant managers w
 | What | Where |
 |---|---|
 | Business name, phone, email, WhatsApp, Telegram | `assets/js/config.js` |
-| Products, texts (HY/EN), MOQ, prices | `assets/js/data.js` (`price: null` shows "price on request"; set a number in AMD to show a price) |
-| Photos | `assets/img/<product-id>/<n>.webp` (the first entry in `imgs` is the cover) |
-| Logo position on the cover photo | `spot: { x, y, w }` in `data.js` (percent) |
+| Products and texts (HY/EN) | `assets/js/data.js` |
+| Product photos | `assets/img/<product-id>/<n>.webp`, listed in that product's `imgs` (the first entry is the cover) |
+| Home and section banners | `assets/img/hero/` |
+
+Products with an empty `imgs` list are hidden, and categories with no visible products are hidden too. Add a photo and its number to `imgs`, and the product appears.
+
+Photos look best in landscape (4:3 or 3:2), about 1600 px wide, saved as WebP.
 
 After editing, bump `?v=N` in `index.html` so browsers reload the new files.
 
