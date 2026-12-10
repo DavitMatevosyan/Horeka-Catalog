@@ -1,7 +1,9 @@
 /* Catalog data.
    - imgs: image file names (without .webp) in assets/img/<id>/. The first one is the cover.
-     Products with an empty imgs list are hidden until photos are added.
-   - Price is shown as "TBD" for now.
+   - Products with no photos yet are shown with a "photo coming soon" placeholder.
+   - price: item price in AMD per piece (clean, no branding). null shows "Price TBD".
+     The branded price adds the branding markup: see `pricing` in config.js.
+   - markup (optional): { percent, fixed } to override the site-wide branding markup for this product.
 */
 window.CATALOG = {
   sections: [
@@ -37,7 +39,7 @@ window.CATALOG = {
 
   products: [
     /* ---------------- AMENITIES ---------------- */
-    { id: 'cork-welcome-box', code: 'HK-A12', cat: 'amenities', imgs: [1], branded: true, plain: true, eco: true,
+    { id: 'cork-welcome-box', code: 'HK-A12', cat: 'amenities', imgs: [1], price: null, branded: true, plain: true, eco: true,
       name: { hy: 'Խցանե ողջույնի տուփ', en: 'Cork Welcome Gift Box' },
       desc: { hy: 'Բնական խցանե տուփ բաժանմունքներով՝ վաֆլե հողաթափեր, բամբուկե խոզանակ, ատամի մածուկ և օճառ։ Ձեր լոգոն՝ լազերային փորագրությամբ կափարիչին և ճակատին։',
               en: 'Natural cork box with compartments: waffle slippers, bamboo toothbrush, toothpaste and soap. Your logo laser-engraved on the lid and front.' },
@@ -46,7 +48,7 @@ window.CATALOG = {
       size: { hy: 'Ըստ պատվերի', en: 'Custom' },
       custom: { hy: 'Լազերային փորագրություն, տպագիր ժապավեններ', en: 'Laser engraving, printed bands' } },
 
-    { id: 'ranbay-toothbrush-set', code: 'HK-A01', cat: 'amenities', imgs: [1], branded: true, plain: true,
+    { id: 'ranbay-toothbrush-set', code: 'HK-A01', cat: 'amenities', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Ատամի խոզանակի հավաքածու', en: 'Toothbrush & Dental Kit' },
       desc: { hy: 'Առանձին փաթեթավորված ատամի խոզանակ մածուկով, ինչպես նաև սանր, սափրվելու հավաքածու և լոգանքի գլխարկ։ Փաթեթը՝ կրաֆտ թուղթ, պլաստիկ կամ տուփ։',
               en: 'Individually packed toothbrush with toothpaste, plus comb, shaving kit and shower cap. Kraft paper, plastic or box packaging.' },
@@ -55,7 +57,7 @@ window.CATALOG = {
       size: { hy: 'Ճամփորդական չափս', en: 'Travel size' },
       custom: { hy: 'Լոգոյի տպագրություն փաթեթին', en: 'Logo print on packaging' }, },
 
-    { id: 'aplus-eco-set', code: 'HK-A02', cat: 'amenities', imgs: [1,2], branded: true, plain: true, eco: true,
+    { id: 'aplus-eco-set', code: 'HK-A02', cat: 'amenities', imgs: [1,2], price: null, branded: true, plain: true, eco: true,
       name: { hy: 'Էկո ամենիթի հավաքածու', en: 'Eco Amenity Set' },
       desc: { hy: 'Շաքարեղեգի թղթե փաթեթավորում, եգիպտացորենի օսլայից պատրաստված խոզանակ, սանր և լոգանքի գլխարկ։ Բնությանը բարեկամ ընտրություն։',
               en: 'Sugarcane-paper packaging with cornstarch toothbrush, comb and shower cap. A planet-friendly choice.' },
@@ -65,7 +67,7 @@ window.CATALOG = {
       size: { hy: 'Ստանդարտ', en: 'Standard' },
       custom: { hy: 'Գույն, բույր, լոգո', en: 'Colour, fragrance, logo' }, },
 
-    { id: 'aplus-branded-luxury', code: 'HK-A03', cat: 'amenities', imgs: [1,2], branded: true, plain: false,
+    { id: 'aplus-branded-luxury', code: 'HK-A03', cat: 'amenities', imgs: [1,2], price: null, branded: true, plain: false,
       name: { hy: 'Պրեմիում բրենդավորված ամենիթիներ', en: 'Premium Branded Amenity Collection' },
       desc: { hy: 'Ամբողջությամբ ձեր հյուրանոցի ոճով՝ գույն, բույր, շշեր և տուփեր։ Շամպուն, կոնդիցիոներ, լոգանքի գել, լոսյոն և չոր ամենիթիներ։',
               en: 'Fully designed in your hotel’s style — colours, fragrance, bottles and boxes. Shampoo, conditioner, body wash, lotion and dry amenities.' },
@@ -75,7 +77,7 @@ window.CATALOG = {
       size: { hy: 'Ըստ պատվերի', en: 'Custom' },
       custom: { hy: 'Ամբողջական դիզայն՝ լոգո, գույն, բույր', en: 'Full design — logo, colour, fragrance' }, },
 
-    { id: 'aplus-dry-amenities', code: 'HK-A04', cat: 'amenities', imgs: [1], branded: true, plain: false,
+    { id: 'aplus-dry-amenities', code: 'HK-A04', cat: 'amenities', imgs: [1], price: null, branded: true, plain: false,
       name: { hy: 'Չոր ամենիթիների բրենդավորված հավաքածու', en: 'Branded Dry Amenities Set' },
       desc: { hy: 'Մինիմալիստական թղթե տուփեր՝ ձեր գույներով և լոգոյով։ Ատամի, սափրվելու, վանիտի և կարի հավաքածուներ։',
               en: 'Minimalist paper boxes in your colours with your logo. Dental, shaving, vanity and sewing kits.' },
@@ -84,7 +86,7 @@ window.CATALOG = {
       size: { hy: 'Ստանդարտ', en: 'Standard' },
       custom: { hy: 'Լոգո, գույն, դիզայն', en: 'Logo, colour, design' }, },
 
-    { id: 'aplus-luxury-kit', code: 'HK-A05', cat: 'amenities', imgs: [1,2], branded: true, plain: true, eco: true,
+    { id: 'aplus-luxury-kit', code: 'HK-A05', cat: 'amenities', imgs: [1,2], price: null, branded: true, plain: true, eco: true,
       name: { hy: 'Բամբուկե ամենիթի հավաքածու', en: 'Bamboo Luxury Amenity Kit' },
       desc: { hy: 'Բամբուկե խոզանակ և սանր, սպիտակ ստվարաթղթե տուփեր՝ ոսկեգույն լոգոյի համար իդեալական։',
               en: 'Bamboo toothbrush and comb in white card boxes — ideal for a gold-foil logo.' },
@@ -94,7 +96,7 @@ window.CATALOG = {
       size: { hy: 'Ստանդարտ', en: 'Standard' },
       custom: { hy: 'Ոսկե/արծաթե լոգո տուփին', en: 'Gold/silver foil logo on box' }, },
 
-    { id: 'eco-kraft-kit', code: 'HK-A06', cat: 'amenities', imgs: [1,2], branded: true, plain: true, eco: true,
+    { id: 'eco-kraft-kit', code: 'HK-A06', cat: 'amenities', imgs: [1,2], price: null, branded: true, plain: true, eco: true,
       name: { hy: 'Կրաֆտ թղթով էկո հավաքածու', en: 'Kraft Paper Eco Kit' },
       desc: { hy: 'Կրաֆտ թղթե փաթեթներ՝ բամբուկե խոզանակ, օճառ, լոգանքի գլխարկ, վանիտի հավաքածու։ Բնական և ջերմ տեսք։',
               en: 'Kraft-paper sachets with bamboo toothbrush, soap, shower cap and vanity kit. A natural, warm look.' },
@@ -103,7 +105,7 @@ window.CATALOG = {
       size: { hy: 'Ստանդարտ', en: 'Standard' },
       custom: { hy: 'Լոգոյի տպագրություն', en: 'Logo print' }, },
 
-    { id: 'has-logo-soap-comb-razor', code: 'HK-A07', cat: 'amenities', imgs: [1,2], branded: true, plain: true,
+    { id: 'has-logo-soap-comb-razor', code: 'HK-A07', cat: 'amenities', imgs: [1,2], price: null, branded: true, plain: true,
       name: { hy: 'Օճառ, սանր, ածելի և խոզանակ՝ լոգոյով', en: 'Logo Soap, Comb, Razor & Toothbrush' },
       desc: { hy: 'Դասական հավաքածու՝ դաջված լոգոյով օճառ, շամպունի և լոգանքի գելի շշեր, սանր, ածելի և խոզանակ։',
               en: 'Classic set — soap with embossed logo, shampoo and body-wash bottles, comb, razor and toothbrush.' },
@@ -112,7 +114,7 @@ window.CATALOG = {
       size: { hy: 'Ստանդարտ', en: 'Standard' },
       custom: { hy: 'Դաջված լոգո օճառին, տպագրություն', en: 'Embossed logo on soap, print' }, },
 
-    { id: 'has-premium-set-slippers', code: 'HK-A08', cat: 'amenities', imgs: [], branded: true, plain: true,
+    { id: 'has-premium-set-slippers', code: 'HK-A08', cat: 'amenities', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Ամբողջական հավաքածու հողաթափերով', en: 'Complete Amenity Set with Slippers' },
       desc: { hy: 'Ամեն ինչ մեկ պատվերով՝ կոսմետիկա, ատամի հավաքածու, սանր, հողաթափեր և մեկանգամյա սրբիչ։ ISO9001 / GMPC / ISO22716 սերտիֆիկատներ։',
               en: 'Everything in one order — toiletries, dental kit, comb, slippers and disposable towel. ISO9001 / GMPC / ISO22716 certified.' },
@@ -122,7 +124,7 @@ window.CATALOG = {
       size: { hy: 'Ըստ պատվերի', en: 'Custom' },
       custom: { hy: 'Մասնավոր լոգո և դիզայն', en: 'Private logo & design' }, },
 
-    { id: 'econature-5star-set', code: 'HK-A09', cat: 'amenities', imgs: [1], branded: true, plain: false,
+    { id: 'econature-5star-set', code: 'HK-A09', cat: 'amenities', imgs: [1], price: null, branded: true, plain: false,
       name: { hy: '5★ ամենիթի հավաքածու՝ մուգ դիզայն', en: '5★ Amenity Set — Dark Edition' },
       desc: { hy: 'Էլեգանտ մուգ մոխրագույն տուփեր արծաթե լոգոյով՝ բուտիկ և 5 աստղանի հյուրանոցների համար։',
               en: 'Elegant dark-grey boxes with silver logo for boutique and 5-star hotels.' },
@@ -131,7 +133,7 @@ window.CATALOG = {
       size: { hy: 'Ստանդարտ', en: 'Standard' },
       custom: { hy: 'Լոգո և գունային լուծում', en: 'Logo & colour scheme' }, },
 
-    { id: 'eco-50ml-bottles', code: 'HK-A10', cat: 'amenities', imgs: [1], branded: true, plain: true,
+    { id: 'eco-50ml-bottles', code: 'HK-A10', cat: 'amenities', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Շամպուն, լոգանքի գել, լոսյոն — 30–50 մլ', en: 'Shampoo, Body Wash & Lotion — 30–50 ml' },
       desc: { hy: 'Փոքր շշեր ալոե վերայով։ Բույրեր՝ սպիտակ թեյ, բերգամոտ, սանդալ, վերբենա, անանուխ։',
               en: 'Mini bottles with aloe vera. Fragrances: white tea, bergamot, sandalwood, verbena, mint.' },
@@ -140,7 +142,7 @@ window.CATALOG = {
       size: { hy: '30–50 մլ', en: '30–50 ml' },
       custom: { hy: 'Պիտակ լոգոյով, բույրի ընտրություն', en: 'Logo label, fragrance choice' }, },
 
-    { id: 'eco-glass-pump-bottle', code: 'HK-A11', cat: 'amenities', imgs: [1], branded: true, plain: true, eco: true,
+    { id: 'eco-glass-pump-bottle', code: 'HK-A11', cat: 'amenities', imgs: [1], price: null, branded: true, plain: true, eco: true,
       name: { hy: 'Լցվող դիսպենսեր շշեր 480 մլ', en: 'Refillable Pump Bottles 480 ml' },
       desc: { hy: 'Պատին ամրացվող դիսպենսերներ՝ փոխարինում են մեկանգամյա շշերին և նվազեցնում ծախսը։',
               en: 'Wall-mountable dispensers that replace single-use bottles and reduce cost.' },
@@ -150,7 +152,7 @@ window.CATALOG = {
       custom: { hy: 'Լոգո շշի վրա', en: 'Logo on bottle' }, },
 
     /* ---------------- SLIPPERS ---------------- */
-    { id: 'aplus-logo-slippers', code: 'HK-S01', cat: 'slippers', imgs: [1], branded: true, plain: true,
+    { id: 'aplus-logo-slippers', code: 'HK-S01', cat: 'slippers', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Վաֆլե հողաթափեր լոգոյով', en: 'Waffle Slippers with Logo' },
       desc: { hy: 'Սպիտակ վաֆլե հողաթափեր, փակ քթով, հակասահող ներբան։ Լոգոն՝ տպագրված կամ ասեղնագործված։',
               en: 'White waffle slippers, closed toe, anti-slip sole. Logo printed or embroidered.' },
@@ -158,7 +160,7 @@ window.CATALOG = {
       size: { hy: '28 × 11 սմ', en: '28 × 11 cm' },
       custom: { hy: 'Լոգո, փաթեթավորում', en: 'Logo, packaging' }, },
 
-    { id: 'hengtai-embossed-slipper', code: 'HK-S02', cat: 'slippers', imgs: [], branded: true, plain: true,
+    { id: 'hengtai-embossed-slipper', code: 'HK-S02', cat: 'slippers', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Թավշյա հողաթափեր դաջված լոգոյով', en: 'Plush Slippers with Embossed Logo' },
       desc: { hy: 'Փափուկ և անաղմուկ՝ թերի, կորալ-ֆլիս կամ վաֆլե վերնամաս, EVA / TPR / խցանե ներբան։',
               en: 'Soft and quiet — terry, coral fleece or waffle upper, EVA / TPR / cork sole.' },
@@ -166,7 +168,7 @@ window.CATALOG = {
       size: { hy: 'Ըստ պատվերի', en: 'Custom' },
       custom: { hy: 'Դաջված կամ ասեղնագործ լոգո', en: 'Embossed or embroidered logo' }, },
 
-    { id: 'coral-fleece-slipper', code: 'HK-S03', cat: 'slippers', imgs: [], branded: true, plain: true, eco: true,
+    { id: 'coral-fleece-slipper', code: 'HK-S03', cat: 'slippers', imgs: [], price: null, branded: true, plain: true, eco: true,
       name: { hy: 'Կորալ-ֆլիս հողաթափեր ասեղնագործ լոգոյով', en: 'Coral Fleece Slippers, Embroidered Logo' },
       desc: { hy: 'Թավշյա վերնամաս + 3 մմ սպունգ, հակասահող EVA ներբան, կենսաքայքայվող ներսի շերտ։ Մեծ չափս։',
               en: 'Velvet upper + 3 mm sponge, anti-slip EVA sole, biodegradable lining. Large size.' },
@@ -174,7 +176,7 @@ window.CATALOG = {
       size: { hy: 'Մեծ / ըստ պատվերի', en: 'Large / custom' },
       custom: { hy: 'Ասեղնագործ լոգո', en: 'Embroidered logo' }, },
 
-    { id: 'hengtai-cork-slipper', code: 'HK-S04', cat: 'slippers', imgs: [], branded: true, plain: true, eco: true,
+    { id: 'hengtai-cork-slipper', code: 'HK-S04', cat: 'slippers', imgs: [], price: null, branded: true, plain: true, eco: true,
       name: { hy: 'Խցանե ներբանով հողաթափեր', en: 'Cork-Sole Slippers' },
       desc: { hy: 'Խցանե ներբան և արհեստական բամբակի միջադիր՝ նախշավոր դիզայնով, իդեալական էկո-հյուրանոցների համար։',
               en: 'Cork sole with cotton padding and printed design — perfect for eco hotels.' },
@@ -183,7 +185,7 @@ window.CATALOG = {
       custom: { hy: 'Տպագիր դիզայն, լոգո', en: 'Printed design, logo' }, },
 
     /* ---------------- BATHROBES ---------------- */
-    { id: 'goodlife-waffle-robe', code: 'HK-R01', cat: 'bathrobes', imgs: [1], branded: true, plain: true,
+    { id: 'goodlife-waffle-robe', code: 'HK-R01', cat: 'bathrobes', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Վաֆլե ՍՊԱ խալաթ', en: 'Waffle SPA Robe' },
       desc: { hy: 'Թեթև բամբակյա վաֆլե խալաթ՝ ՍՊԱ-ի և ամառային սեզոնի համար։ Բրենդավորված պիտակ և ասեղնագործ լոգո։',
               en: 'Light cotton waffle robe for spa and warm seasons. Branded neck label and embroidered logo.' },
@@ -191,7 +193,7 @@ window.CATALOG = {
       size: { hy: 'S, M, L, XL, XXL', en: 'S, M, L, XL, XXL' },
       custom: { hy: 'Ասեղնագործություն, ժակարդ, պիտակ', en: 'Embroidery, jacquard, label' }, },
 
-    { id: 'goodlife-5star-waffle', code: 'HK-R02', cat: 'bathrobes', imgs: [], branded: true, plain: true,
+    { id: 'goodlife-5star-waffle', code: 'HK-R02', cat: 'bathrobes', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Գունավոր վաֆլե խալաթ, շալ օձիքով', en: 'Coloured Waffle Robe, Shawl Collar' },
       desc: { hy: '5 աստղանի հյուրանոցի խալաթ՝ շալ օձիքով, երկար թևերով։ Գույներ՝ սպիտակ, վարդագույն, կապույտ, անանուխ, մոխրագույն։',
               en: '5-star robe with shawl collar and full sleeves. Colours: white, pink, blue, mint, grey.' },
@@ -199,7 +201,7 @@ window.CATALOG = {
       size: { hy: 'M, L, XL', en: 'M, L, XL' },
       custom: { hy: 'Ասեղնագործ լոգո', en: 'Embroidered logo' }, },
 
-    { id: 'general-velour-robe', code: 'HK-R03', cat: 'bathrobes', imgs: [], branded: true, plain: true,
+    { id: 'general-velour-robe', code: 'HK-R03', cat: 'bathrobes', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Թավշյա-թերի խալաթ', en: 'Velour Terry Robe' },
       desc: { hy: 'Ծանր և տաք խալաթ (1100 գ)՝ շալ, կիմոնո կամ գլխարկով օձիքով։ Դրսից թավիշ, ներսից թերի։',
               en: 'Heavy, warm robe (1100 g) with shawl, kimono or hooded collar. Velour outside, terry inside.' },
@@ -207,7 +209,7 @@ window.CATALOG = {
       size: { hy: 'Ունիվերսալ / ըստ պատվերի', en: 'Free size / custom' },
       custom: { hy: 'Լոգո, պիտակ, գույն, փաթեթ', en: 'Logo, label, colour, packaging' }, },
 
-    { id: 'jr-logo-robe', code: 'HK-R04', cat: 'bathrobes', imgs: [], branded: true, plain: true,
+    { id: 'jr-logo-robe', code: 'HK-R04', cat: 'bathrobes', imgs: [], price: null, branded: true, plain: true,
       name: { hy: '5★ թերի խալաթ լոգոյով', en: '5★ Terry Robe with Logo' },
       desc: { hy: 'Դասական սպիտակ թերի խալաթ՝ կրծքին ասեղնագործ լոգոյով։ Փոքր նվազագույն պատվեր։',
               en: 'Classic white terry robe with chest-embroidered logo. Low minimum order.' },
@@ -215,7 +217,7 @@ window.CATALOG = {
       size: { hy: 'L, XL, 2XL', en: 'L, XL, 2XL' },
       custom: { hy: 'Ասեղնագործ լոգո, պիտակ', en: 'Embroidered logo, label' }, },
 
-    { id: 'baibang-flannel-robe', code: 'HK-R05', cat: 'bathrobes', imgs: [], branded: true, plain: true,
+    { id: 'baibang-flannel-robe', code: 'HK-R05', cat: 'bathrobes', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Ֆլանելե խալաթ', en: 'Flannel Robe' },
       desc: { hy: 'Գերփափուկ միկրոֆիբրա (կորալ-ֆլիս) խալաթ՝ ձմեռային սեզոնի և լեռնային հյուրանոցների համար։',
               en: 'Super-soft microfiber (coral fleece) robe for winter and mountain hotels.' },
@@ -224,7 +226,7 @@ window.CATALOG = {
       custom: { hy: 'Գույն, ասեղնագործ լոգո', en: 'Colour, embroidered logo' }, },
 
     /* ---------------- TOWELS ---------------- */
-    { id: 'jr-towel-set', code: 'HK-T01', cat: 'towels', imgs: [], branded: true, plain: true,
+    { id: 'jr-towel-set', code: 'HK-T01', cat: 'towels', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Սրբիչների հավաքածու, 3 հատ', en: '3-Piece Towel Set' },
       desc: { hy: 'Դեմքի, ձեռքի և բաղնիքի սրբիչ՝ 100% բամբակ։ Տարբեր գույներ և ասեղնագործ լոգո։',
               en: 'Face, hand and bath towel in 100% cotton. Many colours and embroidered logo.' },
@@ -233,7 +235,7 @@ window.CATALOG = {
       weight: { hy: '380–680 գ/մ²', en: '380–680 GSM' },
       custom: { hy: 'Ասեղնագործ լոգո', en: 'Embroidered logo' }, },
 
-    { id: 'general-egyptian-towels', code: 'HK-T02', cat: 'towels', imgs: [], branded: true, plain: true,
+    { id: 'general-egyptian-towels', code: 'HK-T02', cat: 'towels', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Եգիպտական բամբակյա սրբիչներ', en: 'Egyptian Cotton Towels' },
       desc: { hy: 'Սպիտակ սրբիչներ ասեղնագործ լոգոյով, OEKO-TEX Standard 100։ Գերներծծող։',
               en: 'White towels with embroidered logo, OEKO-TEX Standard 100. Super absorbent.' },
@@ -242,7 +244,7 @@ window.CATALOG = {
       weight: { hy: '60 / 150 / 600 գ', en: '60 / 150 / 600 g' },
       custom: { hy: 'Ասեղնագործ լոգո', en: 'Embroidered logo' }, },
 
-    { id: 'jr-600gsm-towels', code: 'HK-T03', cat: 'towels', imgs: [], branded: true, plain: true,
+    { id: 'jr-600gsm-towels', code: 'HK-T03', cat: 'towels', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Պրեմիում բաղնիքի սրբիչ', en: 'Premium Hotel Bath Towel' },
       desc: { hy: 'Փափուկ, բարձրորակ և ներծծող բամբակյա սրբիչ՝ եզրաշերտով։ Ձեր լոգոն՝ պրեմիում ոսկե թելով։',
               en: 'Soft, premium and absorbent cotton towel with dobby border. Your logo in premium gold thread.' },
@@ -252,7 +254,7 @@ window.CATALOG = {
       custom: { hy: 'Ասեղնագործ լոգո (ոսկե թել)', en: 'Embroidered logo (gold thread)' },
       care: { hy: 'Լվացում 40°C', en: 'Wash 40°C' }, },
 
-    { id: 'goodlife-satin-towels', code: 'HK-T04', cat: 'towels', imgs: [], branded: true, plain: true,
+    { id: 'goodlife-satin-towels', code: 'HK-T04', cat: 'towels', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Ատլասե եզրով սրբիչներ', en: 'Satin-Border Towel Set' },
       desc: { hy: 'Երկու հատանոց հավաքածու՝ ատլասե շերտով։ Գույներ՝ սպիտակ, վարդագույն, մոխրագույն, կապույտ։',
               en: 'Two-piece set with satin band. Colours: white, pink, grey, blue.' },
@@ -261,7 +263,7 @@ window.CATALOG = {
       weight: { hy: '600 գ / 140 գ', en: '600 g / 140 g' },
       custom: { hy: 'Ասեղնագործ լոգո', en: 'Embroidered logo' }, },
 
-    { id: 'aplus-500g-towels', code: 'HK-T05', cat: 'towels', imgs: [1], branded: true, plain: true,
+    { id: 'aplus-500g-towels', code: 'HK-T05', cat: 'towels', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Բամբակյա սրբիչներ 500 գ', en: 'Cotton Hotel Towels 500 g' },
       desc: { hy: 'Մատչելի ամենօրյա հյուրանոցային սրբիչներ՝ մեծ ծավալների համար։',
               en: 'Affordable everyday hotel towels for large volumes.' },
@@ -271,7 +273,7 @@ window.CATALOG = {
       custom: { hy: 'Ասեղնագործ լոգո', en: 'Embroidered logo' }, },
 
     /* ---------------- BEDDING ---------------- */
-    { id: 'chifang-duvet-set', code: 'HK-B01', cat: 'bedding', imgs: [1], branded: true, plain: true,
+    { id: 'chifang-duvet-set', code: 'HK-B01', cat: 'bedding', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Ատլասե անկողնային հավաքածու', en: 'Sateen Duvet Cover Set' },
       desc: { hy: 'Սպիտակ սատինե ծածկոցի ծրար, սավան և բարձի երեսներ։ Հնարավոր է նույն ոճով խալաթ, սրբիչ և հողաթափ։',
               en: 'White sateen duvet cover, sheet and pillowcases. Matching robes, towels and slippers available.' },
@@ -279,7 +281,7 @@ window.CATALOG = {
       size: { hy: 'Բարձ՝ 60×40, ծածկոց՝ 173×120 սմ+', en: 'Pillow 60×40, duvet 173×120 cm+' },
       custom: { hy: 'Ասեղնագործ լոգո', en: 'Embroidered logo' }, },
 
-    { id: 'jr-bedding-set', code: 'HK-B02', cat: 'bedding', imgs: [1,2], branded: true, plain: true,
+    { id: 'jr-bedding-set', code: 'HK-B02', cat: 'bedding', imgs: [1,2], price: null, branded: true, plain: true,
       name: { hy: 'Սպիտակ անկողնային հավաքածու', en: 'White Hotel Bedding Set' },
       desc: { hy: 'Սավան, ծածկոցի ծրար, ծածկոց և բարձեր՝ մահճակալի դեկորատիվ շերտով (bed runner)։',
               en: 'Sheet, duvet cover, duvet and pillows with decorative bed runner.' },
@@ -287,7 +289,7 @@ window.CATALOG = {
       size: { hy: 'Single / Double / Queen / King', en: 'Single / Double / Queen / King' },
       custom: { hy: 'Լոգո, շերտի գույն', en: 'Logo, runner colour' }, },
 
-    { id: 'py-jacquard-bedding', code: 'HK-B03', cat: 'bedding', imgs: [], branded: true, plain: true,
+    { id: 'py-jacquard-bedding', code: 'HK-B03', cat: 'bedding', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Ժակարդ անկողնային հավաքածու', en: 'Jacquard Embroidered Bedding Set' },
       desc: { hy: '4 հատանոց հավաքածու՝ ասեղնագործ եզրագծով և ձեր հյուրանոցի անունով։',
               en: '4-piece set with embroidered border and your hotel’s name.' },
@@ -295,7 +297,7 @@ window.CATALOG = {
       size: { hy: 'Twin / Full / Queen / King', en: 'Twin / Full / Queen / King' },
       custom: { hy: 'Ասեղնագործ անուն/լոգո', en: 'Embroidered name/logo' }, },
 
-    { id: 'hengtex-sheets', code: 'HK-B04', cat: 'bedding', imgs: [], branded: false, plain: true,
+    { id: 'hengtex-sheets', code: 'HK-B04', cat: 'bedding', imgs: [], price: null, branded: false, plain: true,
       name: { hy: 'Երկար մանրաթելով բամբակյա սավաններ', en: 'Long-Staple Cotton Sheet Set' },
       desc: { hy: 'Սավան և բարձի երեսներ՝ սպիտակ և գունավոր տարբերակներով։',
               en: 'Sheets and pillowcases in white and colours.' },
@@ -304,7 +306,7 @@ window.CATALOG = {
       custom: { hy: 'Գույն, չափս', en: 'Colour, size' }, },
 
     /* ---------------- DINNERWARE ---------------- */
-    { id: 'starlights-irregular', code: 'HK-D01', cat: 'dinnerware', imgs: [], branded: true, plain: true,
+    { id: 'starlights-irregular', code: 'HK-D01', cat: 'dinnerware', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Անկանոն ձևի կերամիկական սպասք', en: 'Organic-Shape Ceramic Dinnerware' },
       desc: { hy: 'Ձեռագործ տեսքով ռեակտիվ ջնարակ, անկանոն ձևեր՝ ժամանակակից ռեստորանների համար։ LFGB, FDA, CE սերտիֆիկատներ։',
               en: 'Reactive glaze with organic, hand-made look for modern restaurants. LFGB, FDA, CE certified.' },
@@ -312,7 +314,7 @@ window.CATALOG = {
       size: { hy: '11–20 կտոր հավաքածու', en: '11–20 piece set' },
       custom: { hy: 'Գույն, լոգո', en: 'Colour, logo' }, },
 
-    { id: 'howa-melamine', code: 'HK-D02', cat: 'dinnerware', imgs: [], branded: true, plain: true,
+    { id: 'howa-melamine', code: 'HK-D02', cat: 'dinnerware', imgs: [], price: null, branded: true, plain: true,
       name: { hy: 'Մելամինե սպասք՝ նախշերով', en: 'Patterned Melamine Dinnerware' },
       desc: { hy: 'Չկոտրվող մելամին, 100+ չափս՝ ափսեներ, ամաններ, բաժակներ։ Լվացող մեքենայում լվացվող։',
               en: 'Unbreakable melamine, 100+ sizes — plates, bowls, cups. Dishwasher safe.' },
@@ -320,7 +322,7 @@ window.CATALOG = {
       size: { hy: '100+ չափս', en: '100+ sizes' },
       custom: { hy: 'Ձեր դիզայնը և լոգոն', en: 'Your design and logo' }, },
 
-    { id: 'rollin-nordic', code: 'HK-D03', cat: 'dinnerware', imgs: [1], branded: true, plain: true,
+    { id: 'rollin-nordic', code: 'HK-D03', cat: 'dinnerware', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Սկանդինավյան ճենապակե սպասք', en: 'Nordic Porcelain Dinnerware' },
       desc: { hy: 'Սև և սպիտակ մատ ճենապակի, թրծված 1320°C-ում։ Միկրոալիքային և լվացող մեքենայի համար։',
               en: 'Black and white matte porcelain fired at 1320°C. Microwave and dishwasher safe.' },
@@ -328,7 +330,7 @@ window.CATALOG = {
       size: { hy: '6" 8" 10" 12" 14"', en: '6" 8" 10" 12" 14"' },
       custom: { hy: 'Լոգո, գույն', en: 'Logo, colour' }, },
 
-    { id: 'rollin-ring-plates', code: 'HK-D04', cat: 'dinnerware', imgs: [1], branded: true, plain: true,
+    { id: 'rollin-ring-plates', code: 'HK-D04', cat: 'dinnerware', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Օղակաձև նախշով ափսեներ', en: 'Ring-Pattern Plates' },
       desc: { hy: 'Մոխրագույն-շագանակագույն օղակաձև նախշ՝ սթեյքհաուսների և բիստրոների համար։',
               en: 'Grey-brown ring pattern for steakhouses and bistros.' },
@@ -336,7 +338,7 @@ window.CATALOG = {
       size: { hy: '8" 10" 12"', en: '8" 10" 12"' },
       custom: { hy: 'Լոգո (OEM)', en: 'Logo (OEM)' }, },
 
-    { id: 'cathylin-embossed', code: 'HK-D05', cat: 'dinnerware', imgs: [1], branded: true, plain: true,
+    { id: 'cathylin-embossed', code: 'HK-D05', cat: 'dinnerware', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Ռետրո ռելիեֆ ճենապակե ափսեներ', en: 'Retro Embossed Porcelain Plates' },
       desc: { hy: 'Ծաղկային ռելիեֆով սպիտակ ափսեներ՝ բանկետների և հարսանիքների համար։',
               en: 'White plates with floral relief for banquets and weddings.' },
@@ -344,7 +346,7 @@ window.CATALOG = {
       size: { hy: '6.5" 8.5" 10.5" 13"', en: '6.5" 8.5" 10.5" 13"' },
       custom: { hy: 'Լազերային լոգո', en: 'Laser logo' }, },
 
-    { id: 'chef-porcelain', code: 'HK-D06', cat: 'dinnerware', imgs: [1], branded: true, plain: true,
+    { id: 'chef-porcelain', code: 'HK-D06', cat: 'dinnerware', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Շեֆ-խոհարարի մատ սպասք', en: 'Chef’s Matte Stoneware' },
       desc: { hy: 'Մինիմալիստական մատ սպասք՝ կրկնակի թրծված 1320°C-ում։ Ցանկացած ձև և չափս։',
               en: 'Minimalist matte tableware, double-fired at 1320°C. Any shape and size.' },
@@ -353,7 +355,7 @@ window.CATALOG = {
       custom: { hy: 'Լոգո, գույն, ձև', en: 'Logo, colour, shape' }, },
 
     /* ---------------- CUTLERY ---------------- */
-    { id: 'cathylin-mirror-cutlery', code: 'HK-C01', cat: 'cutlery', imgs: [1], branded: true, plain: true,
+    { id: 'cathylin-mirror-cutlery', code: 'HK-C01', cat: 'cutlery', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Հայելային փայլով դանակ-պատառաքաղ', en: 'Mirror-Polished Cutlery 18/0' },
       desc: { hy: 'Դասական արծաթագույն հավաքածու՝ դանակ, պատառաքաղ, գդալ։ LFGB, FDA, SGS։',
               en: 'Classic silver set — knife, fork, spoon. LFGB, FDA, SGS.' },
@@ -361,7 +363,7 @@ window.CATALOG = {
       size: { hy: '21.3 սմ, 61 գ', en: '21.3 cm, 61 g' },
       custom: { hy: 'Լազերային լոգո', en: 'Laser logo' }, },
 
-    { id: 'cr-hammered-cutlery', code: 'HK-C02', cat: 'cutlery', imgs: [1], branded: true, plain: true,
+    { id: 'cr-hammered-cutlery', code: 'HK-C02', cat: 'cutlery', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Դրվագված բռնակով դանակ-պատառաքաղ', en: 'Hammered-Handle Cutlery' },
       desc: { hy: 'Ծանր, պրեմիում հավաքածու՝ արծաթագույն կամ ոսկեգույն։ Ռեստորանների և հարսանյաց սրահների համար։',
               en: 'Heavy premium set in silver or gold for restaurants and wedding halls.' },
@@ -369,7 +371,7 @@ window.CATALOG = {
       size: { hy: 'Ստանդարտ', en: 'Standard' },
       custom: { hy: 'Լոգո, գույն', en: 'Logo, colour' }, },
 
-    { id: 'garbo-24pcs-cutlery', code: 'HK-C03', cat: 'cutlery', imgs: [1], branded: false, plain: true,
+    { id: 'garbo-24pcs-cutlery', code: 'HK-C03', cat: 'cutlery', imgs: [1], price: null, branded: false, plain: true,
       name: { hy: '24 կտոր դանակ-պատառաքաղի հավաքածու', en: '24-Piece Cutlery Set' },
       desc: { hy: 'Մատչելի ամենօրյա հավաքածու մեծ ծավալների համար։', en: 'Affordable everyday set for large volumes.' },
       material: { hy: 'Չժանգոտվող պողպատ 410', en: 'Stainless steel 410' },
@@ -377,7 +379,7 @@ window.CATALOG = {
       custom: { hy: 'Փաթեթավորում', en: 'Packaging' }, },
 
     /* ---------------- GLASSWARE ---------------- */
-    { id: 'logo-goblet', code: 'HK-G01', cat: 'glassware', imgs: [1], branded: true, plain: true,
+    { id: 'logo-goblet', code: 'HK-G01', cat: 'glassware', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Գինու բաժակ լոգոյով, 354 մլ', en: 'Wine Goblet with Logo, 354 ml' },
       desc: { hy: 'Բյուրեղյա թափանցիկ գինու բաժակ՝ լազերային, ներկված կամ դեկալ լոգոյով։',
               en: 'Crystal-clear wine goblet with laser, painted or decal logo.' },
@@ -385,14 +387,14 @@ window.CATALOG = {
       size: { hy: '354 մլ (12 oz)', en: '354 ml (12 oz)' },
       custom: { hy: 'Լազեր, ներկ, դեկալ', en: 'Laser, paint, decal' }, },
 
-    { id: 'garbo-wine-glass', code: 'HK-G02', cat: 'glassware', imgs: [1], branded: true, plain: true,
+    { id: 'garbo-wine-glass', code: 'HK-G02', cat: 'glassware', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Բարակ գինու բաժակ, 430 մլ', en: 'Tall Thin Wine Glass, 430 ml' },
       desc: { hy: 'Բարձր, նրբագեղ բաժակ կարմիր գինու համար։', en: 'Tall, elegant glass for red wine.' },
       material: { hy: 'Ապակի', en: 'Glass' },
       size: { hy: '430 մլ', en: '430 ml' },
       custom: { hy: 'Լոգո', en: 'Logo' }, },
 
-    { id: 'diamond-highball', code: 'HK-G03', cat: 'glassware', imgs: [1], branded: true, plain: true,
+    { id: 'diamond-highball', code: 'HK-G03', cat: 'glassware', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Ադամանդանախշ հայբոլ բաժակ', en: 'Diamond Highball Glass' },
       desc: { hy: 'Կոփված ապակի՝ հյութերի, կոկտեյլների և սառը սուրճի համար։', en: 'Tempered glass for juices, cocktails and iced coffee.' },
       material: { hy: 'Կոփված ապակի', en: 'Tempered glass' },

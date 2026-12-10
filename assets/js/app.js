@@ -26,11 +26,11 @@
       'how1t': 'Ընտրեք ապրանքները', 'how1': 'Ավելացրեք դրանք հարցման ցանկին՝ նշելով քանակը։',
       'how2t': 'Ուղարկեք ձեր լոգոն', 'how2': 'Ասեղնագործություն, տպագրություն կամ լազերային փորագրություն։',
       'how3t': 'Ստացեք առաջարկ', 'how3': 'Կուղարկենք գինը, նմուշները և առաքման ժամկետը։',
-      'products': 'ապրանք', 'viewAll': 'Դիտել բոլորը', 'priceTbd': 'Գինը՝ TBD',
+      'products': 'ապրանք', 'viewAll': 'Դիտել բոլորը', 'priceTbd': 'Գինը՝ TBD', 'noPhoto': 'Լուսանկարը՝ շուտով', 'total': 'Ընդամենը', 'perPc': '/ հատ',
       'details': 'ՄԱՆՐԱՄԱՍՆԵՐ', 'material': 'ՆՅՈՒԹ', 'size': 'ՉԱՓՍ', 'weight': 'ՔԱՇ', 'custom': 'ԱՆՀԱՏԱԿԱՆԱՑՈՒՄ', 'care': 'ԽՆԱՄՔ',
-      'includes': 'Հավաքածուի մեջ', 'withLogo': 'Ձեր լոգոյով', 'plain': 'Առանց լոգոյի', 'option': 'Տարբերակ',
+      'includes': 'Հավաքածուի մեջ', 'withLogo': 'Բրենդավորված (ձեր լոգոյով)', 'plain': 'Մաքուր (առանց բրենդավորման)', 'option': 'Բրենդավորում',
       'addInq': 'ԱՎԵԼԱՑՆԵԼ ՀԱՐՑՄԱՆԸ', 'added': 'Ավելացվեց հարցման ցանկին',
-      'badge.branded': 'Լոգոյով', 'badge.plain': 'Առանց լոգոյի', 'badge.eco': 'Էկո', 'filter.all': 'Բոլորը',
+      'badge.branded': 'Բրենդավորված', 'badge.plain': 'Մաքուր', 'badge.eco': 'Էկո', 'filter.all': 'Բոլորը',
       'inq.title': 'Հարցման ցանկ', 'inq.empty': 'Ցանկը դատարկ է։ Ավելացրեք ապրանքներ կատալոգից։', 'inq.qty': 'Քանակ', 'inq.remove': 'Հեռացնել',
       'inq.hotel': 'Հյուրանոց / ռեստորան', 'inq.person': 'Կոնտակտային անձ', 'inq.phone': 'Հեռախոս', 'inq.note': 'Մեկնաբանություն',
       'inq.email': 'Ուղարկել էլ. փոստով', 'inq.wa': 'Ուղարկել WhatsApp-ով', 'inq.tg': 'Բացել Telegram-ը', 'inq.copy': 'Պատճենել տեքստը', 'inq.print': 'Տպել / PDF',
@@ -54,11 +54,11 @@
       'how1t': 'Choose products', 'how1': 'Add them to your request list with quantities.',
       'how2t': 'Send your logo', 'how2': 'Embroidery, printing or laser engraving.',
       'how3t': 'Get a quote', 'how3': 'We send pricing, samples and delivery time.',
-      'products': 'products', 'viewAll': 'View all', 'priceTbd': 'Price TBD',
+      'products': 'products', 'viewAll': 'View all', 'priceTbd': 'Price TBD', 'noPhoto': 'Photo coming soon', 'total': 'Total', 'perPc': '/ pc',
       'details': 'DETAILS', 'material': 'MATERIAL', 'size': 'SIZE', 'weight': 'WEIGHT', 'custom': 'CUSTOMIZATION', 'care': 'CARE',
-      'includes': 'Set includes', 'withLogo': 'With your logo', 'plain': 'Unmarked', 'option': 'Option',
+      'includes': 'Set includes', 'withLogo': 'Branded (your logo)', 'plain': 'Clean (no branding)', 'option': 'Branding',
       'addInq': 'ADD TO REQUEST', 'added': 'Added to your request',
-      'badge.branded': 'Logo', 'badge.plain': 'Unmarked', 'badge.eco': 'Eco', 'filter.all': 'All',
+      'badge.branded': 'Branded', 'badge.plain': 'Clean', 'badge.eco': 'Eco', 'filter.all': 'All',
       'inq.title': 'Request list', 'inq.empty': 'Your list is empty. Add products from the catalog.', 'inq.qty': 'Qty', 'inq.remove': 'Remove',
       'inq.hotel': 'Hotel / restaurant', 'inq.person': 'Contact person', 'inq.phone': 'Phone', 'inq.note': 'Notes',
       'inq.email': 'Send by email', 'inq.wa': 'Send via WhatsApp', 'inq.tg': 'Open Telegram', 'inq.copy': 'Copy text', 'inq.print': 'Print / PDF',
@@ -74,9 +74,27 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
 
-  /* only products that have photos are shown */
-  var PRODUCTS = C.products.filter(function (p) { return p.imgs && p.imgs.length; });
+  /* every product is listed; products without photos get a placeholder */
+  var PRODUCTS = C.products;
+  function hasImg(p) { return !!(p.imgs && p.imgs.length); }
   function img(p, i) { return 'assets/img/' + p.id + '/' + p.imgs[i || 0] + '.webp'; }
+  function photo(p) {
+    return hasImg(p) ? '<img loading="lazy" src="' + img(p) + '" alt="' + esc(L(p.name)) + '">'
+      : '<div class="ph"><svg viewBox="0 0 32 32"><path d="M4 10h6l2-3h8l2 3h6v15H4Z"/><circle cx="16" cy="17" r="5"/></svg><span>' + t('noPhoto') + '</span></div>';
+  }
+
+  /* ---------------- pricing (rules: SITE.pricing in config.js) ----------------
+     clean   (variant 'plain') = item price
+     branded (variant 'logo')  = item price + branding markup (product.markup, else the site-wide one) */
+  function unitPrice(p, v) {
+    if (p.price == null) return null;
+    if (v !== 'logo') return p.price;
+    var m = p.markup || (S.pricing && S.pricing.brandingMarkup) || {};
+    return Math.round(p.price * (1 + (m.percent || 0) / 100) + (m.fixed || 0));
+  }
+  function money(n) { return fmt(n) + ' ' + S.currency; }
+  function priceLabel(p, v) { var n = unitPrice(p, v); return n == null ? t('priceTbd') : money(n); }
+  function cheapest(p) { return p.plain ? 'plain' : 'logo'; }
   function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
   function inCat(cat) { return PRODUCTS.filter(function (p) { return p.cat === cat; }); }
   function sectionOf(id) { for (var i = 0; i < C.sections.length; i++) if (C.sections[i].id === id) return C.sections[i]; return null; }
@@ -107,11 +125,11 @@
   }
   function card(p) {
     return '<a class="card" href="#/p/' + p.id + '">' +
-      '<div class="card-img"><img loading="lazy" src="' + img(p) + '" alt="' + esc(L(p.name)) + '">' +
+      '<div class="card-img">' + photo(p) +
       (p.imgs.length > 1 ? '<span class="count">' + p.imgs.length + ' ◧</span>' : '') + '</div>' +
       '<div class="card-body"><span class="code">' + p.code + '</span><h3>' + esc(L(p.name)) + '</h3>' +
       '<p class="meta">' + esc(L(p.material)) + '</p>' +
-      '<div class="card-foot">' + badges(p) + '<span class="tbd">' + t('priceTbd') + '</span></div></div></a>';
+      '<div class="card-foot">' + badges(p) + '<span class="tbd">' + priceLabel(p, cheapest(p)) + '</span></div></div></a>';
   }
   function grid(list) { return '<div class="grid">' + list.map(card).join('') + '</div>'; }
   function crumbs(items) {
@@ -204,7 +222,7 @@
 
     return '<div class="wrap page product">' + crumbs([[L(s.name), '#/s/' + s.id], [L(c.name), '#/c/' + p.cat], [p.code]]) +
       '<div class="title-block"><h1 class="caps">' + esc(L(p.name)) + '</h1><span class="rule"></span></div>' +
-      '<div class="gallery"><div class="stage"><img class="stage-bg" src="' + img(p, gi) + '" alt="" aria-hidden="true"><img class="stage-img" src="' + img(p, gi) + '" alt="' + esc(L(p.name)) + '">' +
+      '<div class="gallery"><div class="stage' + (hasImg(p) ? '' : ' empty') + '">' + (hasImg(p) ? '<img class="stage-bg" src="' + img(p, gi) + '" alt="" aria-hidden="true"><img class="stage-img" src="' + img(p, gi) + '" alt="' + esc(L(p.name)) + '">' : photo(p)) +
         (p.imgs.length > 1 ? '<button type="button" class="nav prev" data-step="-1" aria-label="Previous">‹</button><button type="button" class="nav next" data-step="1" aria-label="Next">›</button>' : '') +
       '</div>' + thumbs + '</div>' +
 
@@ -213,7 +231,7 @@
       }).join('') + '</div>' +
       (p.includes ? '<div class="includes"><span class="ic">' + I.includes + '</span><div><b>' + t('includes') + ':</b> ' + esc(L(p.includes)) + '</div></div>' : '') +
       '<div class="buy"><div class="buy-txt"><p class="desc">' + esc(L(p.desc)) + '</p>' + opts + '</div>' +
-      '<span class="price">' + t('priceTbd') + '</span>' +
+      '<span class="price">' + priceLabel(p, variant) + (unitPrice(p, variant) == null ? '' : ' <small>' + t('perPc') + '</small>') + '</span>' +
       '<div class="qty"><button type="button" data-q="-1" aria-label="−">−</button><input id="qty" type="number" min="1" value="100" aria-label="' + t('inq.qty') + '"><button type="button" data-q="1" aria-label="+">+</button></div>' +
       '<button class="btn dark" id="addBtn" type="button">' + t('addInq') + '</button>' +
       '<p class="pid">' + t('code') + ': ' + p.code + (p.size ? '<br>' + esc(L(p.size)) : '') + '</p></div></section>' +
@@ -223,9 +241,13 @@
   }
 
   function pageInquiry() {
+    var total = 0, allPriced = true;
     var rows = cart.map(function (it, i) {
       var p = byId(it.id); if (!p) return '';
-      return '<div class="inq-row"><img src="' + img(p) + '" alt=""><div class="inq-name"><span class="code">' + p.code + '</span><a href="#/p/' + p.id + '">' + esc(L(p.name)) + '</a><small>' + t('priceTbd') + '</small></div>' +
+      var u = unitPrice(p, it.variant);
+      if (u == null) allPriced = false; else total += u * it.qty;
+      return '<div class="inq-row"><div class="inq-thumb">' + photo(p) + '</div><div class="inq-name"><span class="code">' + p.code + '</span><a href="#/p/' + p.id + '">' + esc(L(p.name)) + '</a><small>' +
+        (u == null ? t('priceTbd') : money(u) + ' ' + t('perPc') + ' × ' + fmt(it.qty) + ' = ' + money(u * it.qty)) + '</small></div>' +
         '<label class="inq-var">' + t('option') + '<select data-i="' + i + '" data-k="variant">' +
         (p.branded ? '<option value="logo"' + (it.variant === 'logo' ? ' selected' : '') + '>' + t('withLogo') + '</option>' : '') +
         (p.plain ? '<option value="plain"' + (it.variant === 'plain' ? ' selected' : '') + '>' + t('plain') + '</option>' : '') + '</select></label>' +
@@ -239,7 +261,7 @@
     if (S.telegram) btns += '<button type="button" class="btn blue" data-send="tg">' + t('inq.tg') + '</button>';
     btns += '<button type="button" class="btn ghost" data-send="copy">' + t('inq.copy') + '</button><button type="button" class="btn ghost" data-send="print">' + t('inq.print') + '</button>';
     return '<div class="wrap page">' + crumbs([[t('inq.title')]]) + titleBlock(t('inq.title')) +
-      (rows ? '<div class="inq">' + rows + '</div>' +
+      (rows ? '<div class="inq">' + rows + (allPriced ? '<div class="inq-total">' + t('total') + ': <b>' + money(total) + '</b></div>' : '') + '</div>' +
         '<div class="inq-form"><h2>' + t('inq.send') + '</h2><div class="form-grid">' +
         '<label>' + t('inq.hotel') + '<input data-f="hotel" value="' + esc(f.hotel) + '"></label>' +
         '<label>' + t('inq.person') + '<input data-f="person" value="' + esc(f.person) + '"></label>' +
@@ -255,7 +277,8 @@
     var lines = [t('inq.subject') + ' — ' + S.brand, ''];
     cart.forEach(function (it, i) {
       var p = byId(it.id); if (!p) return;
-      lines.push((i + 1) + '. ' + p.code + ' ' + L(p.name) + ' — ' + fmt(it.qty) + ' ' + t('pcs') + ' — ' + (it.variant === 'logo' ? t('withLogo') : t('plain')));
+      lines.push((i + 1) + '. ' + p.code + ' ' + L(p.name) + ' — ' + fmt(it.qty) + ' ' + t('pcs') + ' — ' + (it.variant === 'logo' ? t('withLogo') : t('plain')) +
+        (unitPrice(p, it.variant) == null ? '' : ' — ' + money(unitPrice(p, it.variant)) + ' ' + t('perPc')));
     });
     lines.push('');
     if (f.hotel) lines.push(t('inq.hotel') + ': ' + f.hotel);

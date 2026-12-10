@@ -44,6 +44,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cart { position: relative; display: grid; place-items: center; width: 38px; height: 38px; }
 .cart:hover { color: var(--gold); }
 .cart-count { position: absolute; top: 0; right: -2px; background: var(--gold); color: #fff; font-size: 10px; font-weight: 600; border-radius: 10px; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 4px; }
+.cart-count[hidden] { display: none; }
 .menu-btn { display: none; border: 0; background: none; width: 38px; height: 38px; cursor: pointer; padding: 9px; }
 .menu-btn span { display: block; height: 1.6px; background: var(--ink); margin: 5px 0; }
 
@@ -171,6 +172,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .chip { border: 1px solid var(--line); background: var(--paper); border-radius: 20px; padding: 5px 14px; font-size: 12.5px; cursor: pointer; }
 .chip.on { background: var(--dark); color: #fff; border-color: var(--dark); }
 
+/* ---------- photo placeholder ---------- */
+.ph { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px; text-align: center; background: repeating-linear-gradient(135deg, #efe9df 0 16px, #ebe4d8 16px 32px); color: #a08f76; font-size: 11.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
+.ph svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.stage.empty { background: #efe9df; }
+.stage.empty .ph svg { width: 64px; height: 64px; }
+
 /* ---------- product page ---------- */
 .product .title-block { margin-bottom: 24px; }
 .gallery { max-width: 1040px; margin: 0 auto; }
@@ -201,6 +208,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .seg { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--dark); border-radius: 2px; overflow: hidden; margin-top: 12px; }
 .seg button { border: 0; background: #fff; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
 .seg button.on { background: var(--dark); color: #fff; }
+.price small { font: 500 12px/1 var(--sans); }
 .price { background: var(--gold-bg); color: #1d1d1f; font: 600 22px/1 var(--serif); padding: 13px 22px; border-radius: 2px; white-space: nowrap; }
 .qty { display: flex; border: 1px solid var(--line); border-radius: 2px; height: 48px; background: #fff; }
 .qty button { border: 0; background: none; width: 34px; cursor: pointer; font-size: 18px; }
@@ -213,7 +221,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .inq { background: var(--paper); border-radius: var(--radius); border: 1px solid var(--line); }
 .inq-row { display: grid; grid-template-columns: 96px 1fr 170px 120px auto; gap: 16px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
 .inq-row:last-child { border-bottom: 0; }
-.inq-row img { width: 96px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+.inq-thumb { width: 96px; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; }
+.inq-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.inq-thumb .ph span { display: none; }
+.inq-thumb .ph svg { width: 26px; height: 26px; }
+.inq-total { display: flex; justify-content: flex-end; align-items: baseline; gap: 10px; padding: 16px 18px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+.inq-total b { font: 600 26px/1 var(--serif); color: var(--ink); }
 .inq-name a { display: block; font: 600 19px/1.2 var(--serif); }
 .inq-name a:hover { color: var(--gold); }
 .inq-name small { color: #8a6b3c; font-size: 12px; font-weight: 600; }
@@ -264,8 +277,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .steps { grid-template-columns: 1fr; }
   .banner { height: 320px; }
   .banner h1 { font-size: 40px; }
-  .inq-row { grid-template-columns: 80px 1fr; }
-  .inq-row img { width: 80px; }
+  .inq-row { grid-template-columns: 80px 1fr 110px; }
+  .inq-name { grid-column: 2 / -1; }
+  .inq-var { grid-column: 1 / 3; }
+  .inq-thumb { width: 80px; }
   .form-grid { grid-template-columns: 1fr; }
   .footer-row { grid-template-columns: 1fr; }
 }

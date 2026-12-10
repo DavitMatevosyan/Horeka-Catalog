@@ -10,5 +10,19 @@ window.SITE = {
   telegram: '',         // username without @, e.g. 'yourcompany'
 
   currency: '֏',
+
+  /* PRICING RULES (prices are AMD per piece)
+       Clean   — no branding at all            → item price, no markup
+       Branded — the customer's own logo only   → item price + branding markup
+                 (our brand never appears on the item)
+     - Set `price` on a product in data.js to show it; `price: null` shows "Price TBD".
+     - brandingMarkup applies to every product; a product can override it with its own
+       `markup: { percent, fixed }`.
+     - Branded price = price × (1 + percent / 100) + fixed, rounded to whole AMD.
+       e.g. { percent: 15 } → 1,000 ֏ item becomes 1,150 ֏ branded
+            { fixed: 120 }  → 1,000 ֏ item becomes 1,120 ֏ branded */
+  pricing: {
+    brandingMarkup: { percent: 0, fixed: 0 }   // TODO: decide the markup
+  },
   defaultLang: 'hy'
 };
