@@ -60,7 +60,7 @@ window.CATALOG = {
       size: { hy: 'Ըստ պատվերի', en: 'Custom' },
       custom: { hy: 'Լազերային փորագրություն, տպագիր ժապավեններ', en: 'Laser engraving, printed bands' } },
 
-    { id: 'premium-welcome-box', code: 'HK-W02', cat: 'welcome', imgs: [], price: null, branded: true, plain: true,
+    { id: 'premium-welcome-box', code: 'HK-W02', cat: 'welcome', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: "Պրեմիում ողջույնի տուփ", en: "Premium Welcome Gift Box" },
       desc: { hy: "Ամուր նվեր-տուփ մագնիսական կափարիչով և ատլասե ժապավենով՝ հայկական գինու մինի շիշ, շոկոլադ, ողջույնի բացիկ և փոքր հուշանվեր։ Ձեր լոգոն՝ ոսկե տպագրությամբ կափարիչին։", en: "Rigid gift box with a magnetic lid and satin ribbon: a mini bottle of Armenian wine, chocolates, a welcome card and a small souvenir. Your logo in gold foil on the lid." },
       includes: { hy: "Մինի գինի 100 մլ, շոկոլադ, ողջույնի բացիկ, հուշանվեր", en: "Mini wine 100 ml, chocolates, welcome card, souvenir" },
@@ -68,7 +68,7 @@ window.CATALOG = {
       size: { hy: "Ըստ պատվերի", en: "Custom" },
       custom: { hy: "Ոսկե/արծաթե տպագրություն, ժապավենի գույն, պարունակություն", en: "Gold/silver foil, ribbon colour, contents" } },
 
-    { id: 'kraft-welcome-box', code: 'HK-W03', cat: 'welcome', imgs: [], price: null, branded: true, plain: true, eco: true,
+    { id: 'kraft-welcome-box', code: 'HK-W03', cat: 'welcome', imgs: [1], price: null, branded: true, plain: true, eco: true,
       name: { hy: "Կրաֆտ ողջույնի տուփ", en: "Kraft Welcome Box" },
       desc: { hy: "Վերամշակվող կրաֆտ տուփ պատուհանով՝ չոր ամենիթիներ, ջրի շիշ և քաղցրավենիք։ Մատչելի ողջույն յուրաքանչյուր սենյակի համար։", en: "Recyclable kraft box with a window: dry amenities, a bottle of water and a sweet treat. An affordable welcome for every room." },
       includes: { hy: "Ատամի հավաքածու, սանր, ջուր 330 մլ, թխվածքաբլիթ", en: "Dental kit, comb, water 330 ml, cookies" },
@@ -180,21 +180,21 @@ window.CATALOG = {
       custom: { hy: 'Լոգո շշի վրա', en: 'Logo on bottle' }, },
 
     /* ---------------- PENS & NOTEBOOKS ---------------- */
-    { id: 'logo-ballpoint-pen', code: 'HK-ST01', cat: 'stationery', imgs: [], price: null, branded: true, plain: true,
+    { id: 'logo-ballpoint-pen', code: 'HK-ST01', cat: 'stationery', imgs: [1,2], price: null, branded: true, plain: true,
       name: { hy: "Հյուրանոցի գրիչ", en: "Hotel Ballpoint Pen" },
       desc: { hy: "Բարակ գնդիկավոր գրիչ կապույտ թանաքով՝ մետաղական կամ էկո թղթե իրանով։ Ձեր լոգոն՝ տպված կամ լազերային փորագրությամբ։", en: "Slim ballpoint pen with blue ink, in a matte metal or eco paper barrel. Your logo printed or laser-engraved." },
       material: { hy: "Մետաղ / վերամշակված թուղթ", en: "Metal / recycled paper" },
       size: { hy: "14 սմ", en: "14 cm" },
       custom: { hy: "Տպագրություն, լազերային փորագրություն, իրանի գույն", en: "Print, laser engraving, barrel colour" } },
 
-    { id: 'room-notepad', code: 'HK-ST02', cat: 'stationery', imgs: [], price: null, branded: true, plain: true,
+    { id: 'room-notepad', code: 'HK-ST02', cat: 'stationery', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: "Սենյակի բլոկնոտ", en: "Bedside Notepad" },
       desc: { hy: "Պոկվող թերթերով բլոկնոտ սեղանի կամ մահճակալի մոտ, 50 թերթ, կոշտ հիմքով։ Լոգոն՝ յուրաքանչյուր էջին։", en: "Tear-off notepad for the desk or bedside, 50 sheets, with a rigid back. Your logo on every page." },
       material: { hy: "Օֆսեթ թուղթ 80 գ/մ²", en: "Offset paper 80 g/m²" },
       size: { hy: "A6 / A5", en: "A6 / A5" },
       custom: { hy: "Լոգո և էջի ձևավորում", en: "Logo and page design" } },
 
-    { id: 'pen-notebook-set', code: 'HK-ST03', cat: 'stationery', imgs: [], price: null, branded: true, plain: true,
+    { id: 'pen-notebook-set', code: 'HK-ST03', cat: 'stationery', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: "Նոթատետր և գրիչ", en: "Notebook & Pen Set" },
       desc: { hy: "Կոշտ կազմով նոթատետր ռետինե ժապավենով և համապատասխան գրիչով։ Լոգոն՝ դաջված կամ ոսկե տպագրությամբ կազմին․ նվեր VIP հյուրերի և համաժողովների համար։", en: "Hardcover notebook with an elastic band and a matching pen. Debossed or foil logo on the cover — a gift for VIP guests and conferences." },
       includes: { hy: "Նոթատետր A5, 80 թերթ, գրիչ", en: "A5 notebook, 80 sheets, pen" },
@@ -203,21 +203,21 @@ window.CATALOG = {
       custom: { hy: "Դաջում, ոսկե տպագրություն, կազմի գույն", en: "Deboss, foil, cover colour" } },
 
     /* ---------------- SOUVENIRS ---------------- */
-    { id: 'souvenir-magnet', code: 'HK-SV01', cat: 'souvenirs', imgs: [], price: null, branded: true, plain: true,
+    { id: 'souvenir-magnet', code: 'HK-SV01', cat: 'souvenirs', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: "Սառնարանի մագնիս", en: "Fridge Magnet" },
       desc: { hy: "Փայտե կամ մետաղական մագնիս՝ ձեր հյուրանոցի լոգոյով և տեղական տեսարժան վայրով․ փոքր հիշատակ, որ հյուրերը տանում են տուն։", en: "Wooden or metal magnet with your hotel’s logo and a local landmark — a small keepsake guests take home." },
       material: { hy: "Փայտ / մետաղ", en: "Wood / metal" },
       size: { hy: "6–8 սմ", en: "6–8 cm" },
       custom: { hy: "Ձև, դիզայն, լոգո", en: "Shape, design, logo" } },
 
-    { id: 'souvenir-keyring', code: 'HK-SV02', cat: 'souvenirs', imgs: [], price: null, branded: true, plain: true,
+    { id: 'souvenir-keyring', code: 'HK-SV02', cat: 'souvenirs', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: "Բանալու կախազարդ", en: "Keyring" },
       desc: { hy: "Կաշվե կամ մետաղական կախազարդ փորագրված լոգոյով՝ փոքր նվերի տոպրակում։", en: "Leather or metal keyring with an engraved logo, packed in a small gift pouch." },
       material: { hy: "Կաշի / ցինկի համաձուլվածք", en: "Leather / zinc alloy" },
       size: { hy: "8–10 սմ", en: "8–10 cm" },
       custom: { hy: "Փորագրություն, դաջում, գույն", en: "Engraving, embossing, colour" } },
 
-    { id: 'souvenir-tote', code: 'HK-SV03', cat: 'souvenirs', imgs: [], price: null, branded: true, plain: true, eco: true,
+    { id: 'souvenir-tote', code: 'HK-SV03', cat: 'souvenirs', imgs: [1], price: null, branded: true, plain: true, eco: true,
       name: { hy: "Կտավե պայուսակ", en: "Canvas Tote Bag" },
       desc: { hy: "Բնական բամբակե կտավե պայուսակ տպված լոգոյով՝ հարմար հյուրերի համար և տեսանելի քաղաքում։", en: "Natural cotton canvas tote with a printed logo — handy for guests and visible around town." },
       material: { hy: "Բամբակե կտավ 280 գ/մ²", en: "Cotton canvas 280 g/m²" },
@@ -225,21 +225,21 @@ window.CATALOG = {
       custom: { hy: "Մետաքսատիպ, ասեղնագործություն, գույն", en: "Screen print, embroidery, colour" } },
 
     /* ---------------- MINI DRINKS ---------------- */
-    { id: 'mini-wine', code: 'HK-M01', cat: 'minibar', imgs: [], price: null, branded: true, plain: true,
+    { id: 'mini-wine', code: 'HK-M01', cat: 'minibar', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: "Գինու մինի շիշ 50–100 մլ", en: "Mini Wine Bottle 50–100 ml" },
       desc: { hy: "Հայկական կարմիր կամ սպիտակ գինու մինի շիշ մինիբարի կամ ողջույնի տուփի համար՝ ձեր հյուրանոցի դիզայնով պիտակով։", en: "Miniature bottle of red or white Armenian wine for the minibar or welcome box, with a custom label in your hotel’s design." },
       material: { hy: "Ապակե շիշ, պտուտակավոր կափարիչ", en: "Glass bottle, screw cap" },
       size: { hy: "50 / 100 մլ", en: "50 / 100 ml" },
       custom: { hy: "Անհատական պիտակ, վզիկի պիտակ", en: "Custom label, neck tag" } },
 
-    { id: 'mini-brandy', code: 'HK-M02', cat: 'minibar', imgs: [], price: null, branded: true, plain: true,
+    { id: 'mini-brandy', code: 'HK-M02', cat: 'minibar', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: "Կոնյակի մինի շիշ 50 մլ", en: "Mini Brandy Bottle 50 ml" },
       desc: { hy: "Հայկական կոնյակ 50 մլ մինի շշով՝ դասական մինիբարի և նվերի ապրանք, ձեր լոգոյով պիտակով։", en: "Armenian brandy in a 50 ml miniature bottle — a classic minibar and gift item, labelled with your logo." },
       material: { hy: "Ապակե շիշ", en: "Glass bottle" },
       size: { hy: "50 մլ", en: "50 ml" },
       custom: { hy: "Անհատական պիտակ, վզիկի պիտակ", en: "Custom label, neck tag" } },
 
-    { id: 'branded-water', code: 'HK-M03', cat: 'minibar', imgs: [], price: null, branded: true, plain: true,
+    { id: 'branded-water', code: 'HK-M03', cat: 'minibar', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: "Բրենդավորված ջուր", en: "Branded Bottled Water" },
       desc: { hy: "Գազավորված կամ չգազավորված ջուր ապակե կամ PET շշերով՝ անհատական պիտակով, սենյակների, դահլիճների և ռեստորանի սեղանների համար։", en: "Still or sparkling water in glass or PET bottles with a custom label — for rooms, meeting halls and restaurant tables." },
       material: { hy: "Ապակի / PET", en: "Glass / PET" },
