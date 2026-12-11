@@ -16,7 +16,7 @@
       'nav.home': 'ԳԼԽԱՎՈՐ', 'nav.hotel': 'ՀՅՈՒՐԱՆՈՑ', 'nav.restaurant': 'ՌԵՍՏՈՐԱՆ', 'nav.contact': 'ԿԱՊ',
       'search.ph': 'Որոնել…', 'footer.note': 'Լուսանկարներում ցուցադրված է բրենդավորման օրինակ։ Ձեր պատվերը կպատրաստվի ձեր լոգոյով։',
       'home.kicker': 'ԿԱՏԱԼՈԳ 2026', 'home.title': 'Ամեն ինչ հյուրանոցի և ռեստորանի համար՝ ձեր լոգոյով',
-      'home.lead': 'Ամենիթիներ, սպիտակեղեն, խալաթներ, սպասք, դանակ-պատառաքաղ և բաժակներ՝ ձեր բրենդով կամ առանց լոգոյի։',
+      'home.lead': 'Ողջույնի տուփեր, ամենիթիներ, սպիտակեղեն, խալաթներ, հուշանվերներ, սպասք, անձեռոցիկներ և ավելին՝ ձեր լոգոյով կամ առանց բրենդավորման։',
       'home.ctaHotel': 'Հյուրանոցի կատալոգ', 'home.ctaRest': 'Ռեստորանի կատալոգ',
       'feat.kicker': 'ԲՐԵՆԴԱՎՈՐՈՒՄ', 'feat.title': 'Ձեր լոգոն՝ յուրաքանչյուր իրի վրա',
       'feat.lead': 'Ասեղնագործություն սրբիչների և խալաթների վրա, ոսկե տպագրություն տուփերին, լազերային փորագրություն խցանի, ապակու և պողպատի վրա։',
@@ -44,7 +44,7 @@
       'nav.home': 'HOME', 'nav.hotel': 'HOTEL', 'nav.restaurant': 'RESTAURANT', 'nav.contact': 'CONTACT',
       'search.ph': 'Search…', 'footer.note': 'Photos show sample branding. Your order is produced with your own logo.',
       'home.kicker': 'CATALOG 2026', 'home.title': 'Everything for your hotel and restaurant — with your logo',
-      'home.lead': 'Amenities, linens, robes, dinnerware, cutlery and glassware — branded with your logo or unmarked.',
+      'home.lead': 'Welcome boxes, amenities, linens, robes, souvenirs, dinnerware, napkins and more — branded with your logo or clean.',
       'home.ctaHotel': 'Hotel catalog', 'home.ctaRest': 'Restaurant catalog',
       'feat.kicker': 'BRANDING', 'feat.title': 'Your logo on every item',
       'feat.lead': 'Embroidery on towels and robes, gold foil on boxes, laser engraving on cork, glass and steel.',
@@ -94,6 +94,12 @@
   }
   function money(n) { return fmt(n) + ' ' + S.currency; }
   function priceLabel(p, v) { var n = unitPrice(p, v); return n == null ? t('priceTbd') : money(n); }
+  /* category tile: its cover, else the first product photo in it, else a placeholder */
+  function coverOf(k) {
+    var c = C.categories[k], src = c.cover;
+    if (!src) { var p = inCat(k).filter(hasImg)[0]; if (p) src = p.id + '/' + p.imgs[0]; }
+    return src ? '<img loading="lazy" src="assets/img/' + src + '.webp" alt="">' : '<div class="ph"><svg viewBox="0 0 32 32"><path d="M4 10h6l2-3h8l2 3h6v15H4Z"/><circle cx="16" cy="17" r="5"/></svg></div>';
+  }
   function cheapest(p) { return p.plain ? 'plain' : 'logo'; }
   function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
   function inCat(cat) { return PRODUCTS.filter(function (p) { return p.cat === cat; }); }
@@ -164,7 +170,7 @@
 
       '<section class="wrap block"><h2 class="h2c">' + t('home.cats') + '</h2><span class="rule c"></span><div class="cats">' + allCats.map(function (k) {
         var c = C.categories[k];
-        return '<a class="cat" href="#/c/' + k + '"><img loading="lazy" src="assets/img/' + c.cover + '.webp" alt=""><span>' + esc(L(c.name)) + '<small>' + inCat(k).length + ' ' + t('products') + '</small></span></a>';
+        return '<a class="cat" href="#/c/' + k + '">' + coverOf(k) + '<span>' + esc(L(c.name)) + '<small>' + inCat(k).length + ' ' + t('products') + '</small></span></a>';
       }).join('') + '</div></section>' +
 
       '<section class="wrap block how"><h2 class="h2c">' + t('home.how') + '</h2><span class="rule c"></span><div class="steps">' + [1, 2, 3].map(function (i) {

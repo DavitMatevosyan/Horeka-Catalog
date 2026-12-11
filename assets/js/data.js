@@ -8,19 +8,27 @@
 window.CATALOG = {
   sections: [
     { id: 'hotel', name: { hy: 'Հյուրանոցների համար', en: 'For Hotels' },
-      lead: { hy: 'Ամենօրյա ամենիթիներ, հողաթափեր, խալաթներ, սրբիչներ և անկողնային սպիտակեղեն՝ ձեր լոգոյով կամ առանց լոգոյի։',
-              en: 'Daily amenities, slippers, robes, towels and bedding — with your logo or unmarked.' },
-      cats: ['amenities', 'slippers', 'bathrobes', 'towels', 'bedding'] },
+      lead: { hy: 'Ողջույնի տուփեր, ամենիթիներ, գրիչներ և նոթատետրեր, հուշանվերներ, մինի խմիչքներ, հողաթափեր, խալաթներ, սրբիչներ, անկողնային սպիտակեղեն և զուգարանի թուղթ՝ ձեր լոգոյով կամ առանց բրենդավորման։',
+              en: 'Welcome boxes, amenities, pens and notebooks, souvenirs, mini drinks, slippers, robes, towels, bedding and toilet paper — branded with your logo or clean.' },
+      cats: ['welcome', 'amenities', 'stationery', 'souvenirs', 'minibar', 'slippers', 'bathrobes', 'towels', 'bedding', 'paper'] },
     { id: 'restaurant', name: { hy: 'Ռեստորանների համար', en: 'For Restaurants' },
-      lead: { hy: 'Ճենապակե և մելամինե սպասք, դանակ-պատառաքաղ և բաժակներ՝ լոգոյի հնարավորությամբ։',
-              en: 'Porcelain and melamine dinnerware, cutlery and glassware — logo options available.' },
-      cats: ['dinnerware', 'cutlery', 'glassware'] }
+      lead: { hy: 'Ճենապակե և մելամինե սպասք, դանակ-պատառաքաղ, բաժակներ և անձեռոցիկներ՝ լոգոյի հնարավորությամբ։',
+              en: 'Porcelain and melamine dinnerware, cutlery, glassware and napkins — logo options available.' },
+      cats: ['dinnerware', 'cutlery', 'glassware', 'napkins'] }
   ],
 
   categories: {
-    amenities:  { section: 'hotel', cover: 'cork-welcome-box/1', name: { hy: 'Ամենօրյա ամենիթիներ', en: 'Daily Amenities' },
+    amenities:  { section: 'hotel', cover: 'aplus-eco-set/1', name: { hy: 'Ամենօրյա ամենիթիներ', en: 'Daily Amenities' },
                   lead: { hy: 'Ատամի խոզանակ, մածուկ, օճառ, սանր, ատամի և սափրվելու հավաքածու, լոգանքի գլխարկ և այլն։ Բրենդավորված կամ առանց լոգոյի։',
                           en: 'Toothbrush, toothpaste, soap, comb, dental & shaving kits, shower cap and more. Branded or unmarked.' } },
+    welcome:    { section: 'hotel', cover: 'cork-welcome-box/1', name: { hy: "Ողջույնի տուփեր", en: "Welcome Boxes" },
+                  lead: { hy: "Հյուրին դիմավորող նվեր-տուփեր՝ ամենիթիներով, քաղցրավենիքով և մինի խմիչքով, ձեր լոգոյով։", en: "Welcome gift boxes with amenities, sweets and a mini drink — finished with your logo." } },
+    stationery: { section: 'hotel', cover: null, name: { hy: "Գրիչներ և նոթատետրեր", en: "Pens & Notebooks" },
+                  lead: { hy: "Սենյակի գրիչներ, բլոկնոտներ և նոթատետրեր՝ տպված կամ դաջված լոգոյով։", en: "In-room pens, notepads and notebooks with printed or debossed logo." } },
+    souvenirs:  { section: 'hotel', cover: null, name: { hy: "Հուշանվերներ", en: "Souvenirs" },
+                  lead: { hy: "Փոքր հուշանվերներ հյուրերի համար՝ մագնիսներ, բանալու կախազարդեր, պայուսակներ։", en: "Small keepsakes for guests: magnets, keyrings and tote bags." } },
+    minibar:    { section: 'hotel', cover: null, name: { hy: "Մինի խմիչքներ", en: "Mini Drinks" },
+                  lead: { hy: "Գինու և կոնյակի մինի շշեր (50–100 մլ) և բրենդավորված ջուր՝ ձեր պիտակով։", en: "Miniature wine and brandy bottles (50–100 ml) and branded water, with your own label." } },
     slippers:   { section: 'hotel', cover: 'aplus-logo-slippers/1', name: { hy: 'Հողաթափեր', en: 'Slippers' },
                   lead: { hy: 'Վաֆլե, թավշյա և կորալ-ֆլիս հողաթափեր՝ ասեղնագործ կամ դաջված լոգոյով։', en: 'Waffle, plush and coral-fleece slippers with embroidered or embossed logo.' } },
     bathrobes:  { section: 'hotel', cover: 'goodlife-waffle-robe/1', name: { hy: 'Խալաթներ', en: 'Bathrobes' },
@@ -29,17 +37,21 @@ window.CATALOG = {
                   lead: { hy: '100% բամբակ, 380–680 գ/մ², դեմքի, ձեռքի և բաղնիքի սրբիչներ։', en: '100% cotton, 380–680 GSM face, hand and bath towels.' } },
     bedding:    { section: 'hotel', cover: 'jr-bedding-set/1', name: { hy: 'Անկողնային սպիտակեղեն', en: 'Bedding & Duvet Sets' },
                   lead: { hy: 'Ծածկոցի ծրարներ, սավաններ, բարձի երեսներ և ծածկոցներ։', en: 'Duvet covers, sheets, pillowcases and duvet inserts.' } },
+    paper:      { section: 'hotel', cover: null, name: { hy: "Զուգարանի թուղթ և թաշկինակներ", en: "Toilet Paper & Tissues" },
+                  lead: { hy: "Առանձին փաթեթավորված ռուլոններ, ջամբո ռուլոններ և դեմքի թղթե թաշկինակներ։", en: "Individually wrapped rolls, jumbo rolls and facial tissues." } },
     dinnerware: { section: 'restaurant', cover: 'rollin-ring-plates/1', name: { hy: 'Սպասք', en: 'Dinnerware' },
                   lead: { hy: 'Ափսեներ, ամաններ և սպասքի հավաքածուներ ռեստորանների համար։', en: 'Plates, bowls and dinnerware sets for restaurants.' } },
     cutlery:    { section: 'restaurant', cover: 'cr-hammered-cutlery/1', name: { hy: 'Դանակ-պատառաքաղ', en: 'Cutlery' },
                   lead: { hy: 'Չժանգոտվող պողպատ 18/0, 304 և 410, արծաթագույն և ոսկեգույն։', en: 'Stainless steel 18/0, 304 and 410, silver and gold finishes.' } },
     glassware:  { section: 'restaurant', cover: 'logo-goblet/1', name: { hy: 'Բաժակներ', en: 'Glassware' },
-                  lead: { hy: 'Գինու բաժակներ, հայբոլներ և ջրի բաժակներ՝ լազերային լոգոյով։', en: 'Wine glasses, highballs and tumblers with laser-etched logo.' } }
+                  lead: { hy: 'Գինու բաժակներ, հայբոլներ և ջրի բաժակներ՝ լազերային լոգոյով։', en: 'Wine glasses, highballs and tumblers with laser-etched logo.' } },
+    napkins:    { section: 'restaurant', cover: null, name: { hy: "Անձեռոցիկներ", en: "Napkins" },
+                  lead: { hy: "Գրպանի անձեռոցիկներ (10 հատ), խոնավ անձեռոցիկներ և սեղանի անձեռոցիկներ՝ ձեր լոգոյով։", en: "Pocket napkins (10 pcs), wet wipes and table napkins with your logo." } }
   },
 
   products: [
-    /* ---------------- AMENITIES ---------------- */
-    { id: 'cork-welcome-box', code: 'HK-A12', cat: 'amenities', imgs: [1], price: null, branded: true, plain: true, eco: true,
+    /* ---------------- WELCOME BOXES ---------------- */
+    { id: 'cork-welcome-box', code: 'HK-W01', cat: 'welcome', imgs: [1], price: null, branded: true, plain: true, eco: true,
       name: { hy: 'Խցանե ողջույնի տուփ', en: 'Cork Welcome Gift Box' },
       desc: { hy: 'Բնական խցանե տուփ բաժանմունքներով՝ վաֆլե հողաթափեր, բամբուկե խոզանակ, ատամի մածուկ և օճառ։ Ձեր լոգոն՝ լազերային փորագրությամբ կափարիչին և ճակատին։',
               en: 'Natural cork box with compartments: waffle slippers, bamboo toothbrush, toothpaste and soap. Your logo laser-engraved on the lid and front.' },
@@ -48,6 +60,22 @@ window.CATALOG = {
       size: { hy: 'Ըստ պատվերի', en: 'Custom' },
       custom: { hy: 'Լազերային փորագրություն, տպագիր ժապավեններ', en: 'Laser engraving, printed bands' } },
 
+    { id: 'premium-welcome-box', code: 'HK-W02', cat: 'welcome', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Պրեմիում ողջույնի տուփ", en: "Premium Welcome Gift Box" },
+      desc: { hy: "Ամուր նվեր-տուփ մագնիսական կափարիչով և ատլասե ժապավենով՝ հայկական գինու մինի շիշ, շոկոլադ, ողջույնի բացիկ և փոքր հուշանվեր։ Ձեր լոգոն՝ ոսկե տպագրությամբ կափարիչին։", en: "Rigid gift box with a magnetic lid and satin ribbon: a mini bottle of Armenian wine, chocolates, a welcome card and a small souvenir. Your logo in gold foil on the lid." },
+      includes: { hy: "Մինի գինի 100 մլ, շոկոլադ, ողջույնի բացիկ, հուշանվեր", en: "Mini wine 100 ml, chocolates, welcome card, souvenir" },
+      material: { hy: "Կոշտ ստվարաթուղթ, ատլասե ժապավեն", en: "Rigid cardboard, satin ribbon" },
+      size: { hy: "Ըստ պատվերի", en: "Custom" },
+      custom: { hy: "Ոսկե/արծաթե տպագրություն, ժապավենի գույն, պարունակություն", en: "Gold/silver foil, ribbon colour, contents" } },
+
+    { id: 'kraft-welcome-box', code: 'HK-W03', cat: 'welcome', imgs: [], price: null, branded: true, plain: true, eco: true,
+      name: { hy: "Կրաֆտ ողջույնի տուփ", en: "Kraft Welcome Box" },
+      desc: { hy: "Վերամշակվող կրաֆտ տուփ պատուհանով՝ չոր ամենիթիներ, ջրի շիշ և քաղցրավենիք։ Մատչելի ողջույն յուրաքանչյուր սենյակի համար։", en: "Recyclable kraft box with a window: dry amenities, a bottle of water and a sweet treat. An affordable welcome for every room." },
+      includes: { hy: "Ատամի հավաքածու, սանր, ջուր 330 մլ, թխվածքաբլիթ", en: "Dental kit, comb, water 330 ml, cookies" },
+      material: { hy: "Կրաֆտ ստվարաթուղթ", en: "Kraft cardboard" },
+      size: { hy: "Ըստ պատվերի", en: "Custom" },
+      custom: { hy: "Լոգոյի տպագրություն կամ կպչուն պիտակ", en: "Logo print or sticker" } },
+    /* ---------------- AMENITIES ---------------- */
     { id: 'ranbay-toothbrush-set', code: 'HK-A01', cat: 'amenities', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Ատամի խոզանակի հավաքածու', en: 'Toothbrush & Dental Kit' },
       desc: { hy: 'Առանձին փաթեթավորված ատամի խոզանակ մածուկով, ինչպես նաև սանր, սափրվելու հավաքածու և լոգանքի գլխարկ։ Փաթեթը՝ կրաֆտ թուղթ, պլաստիկ կամ տուփ։',
@@ -150,6 +178,73 @@ window.CATALOG = {
       material: { hy: 'Պլաստիկ/ապակի, մետաղական պոմպ', en: 'Plastic/glass, metal pump' },
       size: { hy: '480 մլ', en: '480 ml' },
       custom: { hy: 'Լոգո շշի վրա', en: 'Logo on bottle' }, },
+
+    /* ---------------- PENS & NOTEBOOKS ---------------- */
+    { id: 'logo-ballpoint-pen', code: 'HK-ST01', cat: 'stationery', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Հյուրանոցի գրիչ", en: "Hotel Ballpoint Pen" },
+      desc: { hy: "Բարակ գնդիկավոր գրիչ կապույտ թանաքով՝ մետաղական կամ էկո թղթե իրանով։ Ձեր լոգոն՝ տպված կամ լազերային փորագրությամբ։", en: "Slim ballpoint pen with blue ink, in a matte metal or eco paper barrel. Your logo printed or laser-engraved." },
+      material: { hy: "Մետաղ / վերամշակված թուղթ", en: "Metal / recycled paper" },
+      size: { hy: "14 սմ", en: "14 cm" },
+      custom: { hy: "Տպագրություն, լազերային փորագրություն, իրանի գույն", en: "Print, laser engraving, barrel colour" } },
+
+    { id: 'room-notepad', code: 'HK-ST02', cat: 'stationery', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Սենյակի բլոկնոտ", en: "Bedside Notepad" },
+      desc: { hy: "Պոկվող թերթերով բլոկնոտ սեղանի կամ մահճակալի մոտ, 50 թերթ, կոշտ հիմքով։ Լոգոն՝ յուրաքանչյուր էջին։", en: "Tear-off notepad for the desk or bedside, 50 sheets, with a rigid back. Your logo on every page." },
+      material: { hy: "Օֆսեթ թուղթ 80 գ/մ²", en: "Offset paper 80 g/m²" },
+      size: { hy: "A6 / A5", en: "A6 / A5" },
+      custom: { hy: "Լոգո և էջի ձևավորում", en: "Logo and page design" } },
+
+    { id: 'pen-notebook-set', code: 'HK-ST03', cat: 'stationery', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Նոթատետր և գրիչ", en: "Notebook & Pen Set" },
+      desc: { hy: "Կոշտ կազմով նոթատետր ռետինե ժապավենով և համապատասխան գրիչով։ Լոգոն՝ դաջված կամ ոսկե տպագրությամբ կազմին․ նվեր VIP հյուրերի և համաժողովների համար։", en: "Hardcover notebook with an elastic band and a matching pen. Debossed or foil logo on the cover — a gift for VIP guests and conferences." },
+      includes: { hy: "Նոթատետր A5, 80 թերթ, գրիչ", en: "A5 notebook, 80 sheets, pen" },
+      material: { hy: "Էկո կաշվե կազմ, կրեմագույն թուղթ", en: "PU leather cover, cream paper" },
+      size: { hy: "A5", en: "A5" },
+      custom: { hy: "Դաջում, ոսկե տպագրություն, կազմի գույն", en: "Deboss, foil, cover colour" } },
+
+    /* ---------------- SOUVENIRS ---------------- */
+    { id: 'souvenir-magnet', code: 'HK-SV01', cat: 'souvenirs', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Սառնարանի մագնիս", en: "Fridge Magnet" },
+      desc: { hy: "Փայտե կամ մետաղական մագնիս՝ ձեր հյուրանոցի լոգոյով և տեղական տեսարժան վայրով․ փոքր հիշատակ, որ հյուրերը տանում են տուն։", en: "Wooden or metal magnet with your hotel’s logo and a local landmark — a small keepsake guests take home." },
+      material: { hy: "Փայտ / մետաղ", en: "Wood / metal" },
+      size: { hy: "6–8 սմ", en: "6–8 cm" },
+      custom: { hy: "Ձև, դիզայն, լոգո", en: "Shape, design, logo" } },
+
+    { id: 'souvenir-keyring', code: 'HK-SV02', cat: 'souvenirs', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Բանալու կախազարդ", en: "Keyring" },
+      desc: { hy: "Կաշվե կամ մետաղական կախազարդ փորագրված լոգոյով՝ փոքր նվերի տոպրակում։", en: "Leather or metal keyring with an engraved logo, packed in a small gift pouch." },
+      material: { hy: "Կաշի / ցինկի համաձուլվածք", en: "Leather / zinc alloy" },
+      size: { hy: "8–10 սմ", en: "8–10 cm" },
+      custom: { hy: "Փորագրություն, դաջում, գույն", en: "Engraving, embossing, colour" } },
+
+    { id: 'souvenir-tote', code: 'HK-SV03', cat: 'souvenirs', imgs: [], price: null, branded: true, plain: true, eco: true,
+      name: { hy: "Կտավե պայուսակ", en: "Canvas Tote Bag" },
+      desc: { hy: "Բնական բամբակե կտավե պայուսակ տպված լոգոյով՝ հարմար հյուրերի համար և տեսանելի քաղաքում։", en: "Natural cotton canvas tote with a printed logo — handy for guests and visible around town." },
+      material: { hy: "Բամբակե կտավ 280 գ/մ²", en: "Cotton canvas 280 g/m²" },
+      size: { hy: "38×42 սմ", en: "38×42 cm" },
+      custom: { hy: "Մետաքսատիպ, ասեղնագործություն, գույն", en: "Screen print, embroidery, colour" } },
+
+    /* ---------------- MINI DRINKS ---------------- */
+    { id: 'mini-wine', code: 'HK-M01', cat: 'minibar', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Գինու մինի շիշ 50–100 մլ", en: "Mini Wine Bottle 50–100 ml" },
+      desc: { hy: "Հայկական կարմիր կամ սպիտակ գինու մինի շիշ մինիբարի կամ ողջույնի տուփի համար՝ ձեր հյուրանոցի դիզայնով պիտակով։", en: "Miniature bottle of red or white Armenian wine for the minibar or welcome box, with a custom label in your hotel’s design." },
+      material: { hy: "Ապակե շիշ, պտուտակավոր կափարիչ", en: "Glass bottle, screw cap" },
+      size: { hy: "50 / 100 մլ", en: "50 / 100 ml" },
+      custom: { hy: "Անհատական պիտակ, վզիկի պիտակ", en: "Custom label, neck tag" } },
+
+    { id: 'mini-brandy', code: 'HK-M02', cat: 'minibar', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Կոնյակի մինի շիշ 50 մլ", en: "Mini Brandy Bottle 50 ml" },
+      desc: { hy: "Հայկական կոնյակ 50 մլ մինի շշով՝ դասական մինիբարի և նվերի ապրանք, ձեր լոգոյով պիտակով։", en: "Armenian brandy in a 50 ml miniature bottle — a classic minibar and gift item, labelled with your logo." },
+      material: { hy: "Ապակե շիշ", en: "Glass bottle" },
+      size: { hy: "50 մլ", en: "50 ml" },
+      custom: { hy: "Անհատական պիտակ, վզիկի պիտակ", en: "Custom label, neck tag" } },
+
+    { id: 'branded-water', code: 'HK-M03', cat: 'minibar', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Բրենդավորված ջուր", en: "Branded Bottled Water" },
+      desc: { hy: "Գազավորված կամ չգազավորված ջուր ապակե կամ PET շշերով՝ անհատական պիտակով, սենյակների, դահլիճների և ռեստորանի սեղանների համար։", en: "Still or sparkling water in glass or PET bottles with a custom label — for rooms, meeting halls and restaurant tables." },
+      material: { hy: "Ապակի / PET", en: "Glass / PET" },
+      size: { hy: "250 / 330 / 500 մլ", en: "250 / 330 / 500 ml" },
+      custom: { hy: "Անհատական պիտակ", en: "Custom label" } },
 
     /* ---------------- SLIPPERS ---------------- */
     { id: 'aplus-logo-slippers', code: 'HK-S01', cat: 'slippers', imgs: [1], price: null, branded: true, plain: true,
@@ -272,6 +367,15 @@ window.CATALOG = {
       weight: { hy: '500 գ/մ²', en: '500 GSM' },
       custom: { hy: 'Ասեղնագործ լոգո', en: 'Embroidered logo' }, },
 
+    { id: 'hypoallergenic-towels', code: 'HK-T06', cat: 'towels', imgs: [], price: null, branded: true, plain: true, eco: true,
+      name: { hy: "Հիպոալերգենային սրբիչների հավաքածու", en: "Hypoallergenic Towel Set" },
+      desc: { hy: "Օրգանական բամբակից և բամբուկե մանրաթելից սրբիչներ՝ ներկված առանց կոշտ քիմիկատների, OEKO-TEX հավաստագրով․ նուրբ են զգայուն մաշկով և ալերգիա ունեցող հյուրերի համար։", en: "Towels made from organic cotton and bamboo fibre, dyed without harsh chemicals and OEKO-TEX certified — gentle on guests with sensitive skin or allergies." },
+      includes: { hy: "Դեմքի, ձեռքի և բաղնիքի սրբիչ", en: "Face, hand and bath towel" },
+      material: { hy: "Օրգանական բամբակ / բամբուկ, 500–600 գ/մ²", en: "Organic cotton / bamboo, 500–600 g/m²" },
+      size: { hy: "30×30 / 40×70 / 70×140 սմ", en: "30×30 / 40×70 / 70×140 cm" },
+      care: { hy: "Լվանալ 60°C-ում", en: "Wash at 60°C" },
+      custom: { hy: "Ասեղնագործ լոգո, եզր", en: "Embroidered logo, border" } },
+
     /* ---------------- BEDDING ---------------- */
     { id: 'chifang-duvet-set', code: 'HK-B01', cat: 'bedding', imgs: [1], price: null, branded: true, plain: true,
       name: { hy: 'Ատլասե անկողնային հավաքածու', en: 'Sateen Duvet Cover Set' },
@@ -304,6 +408,28 @@ window.CATALOG = {
       material: { hy: '100% երկար մանրաթել բամբակ', en: '100% long-staple cotton' },
       size: { hy: 'Ըստ պատվերի', en: 'Custom' },
       custom: { hy: 'Գույն, չափս', en: 'Colour, size' }, },
+
+    /* ---------------- TOILET PAPER & TISSUES ---------------- */
+    { id: 'wrapped-toilet-rolls', code: 'HK-TP01', cat: 'paper', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Առանձին փաթեթավորված զուգարանի թուղթ", en: "Individually Wrapped Toilet Rolls" },
+      desc: { hy: "Փափուկ 2–3 շերտանի ռուլոններ, յուրաքանչյուրը փաթաթված ձեր լոգոյով տպված թղթով․ կոկիկ մանրուք հյուրերի լոգասենյակի համար։", en: "Soft 2–3 ply toilet rolls, each wrapped in paper printed with your logo — a neat touch for guest bathrooms." },
+      material: { hy: "100% առաջնային թաղանթանյութ", en: "100% virgin pulp" },
+      size: { hy: "2–3 շերտ, 150–250 թերթ", en: "2–3 ply, 150–250 sheets" },
+      custom: { hy: "Տպված փաթեթ, դաջում", en: "Printed wrapper, embossing" } },
+
+    { id: 'jumbo-toilet-roll', code: 'HK-TP02', cat: 'paper', imgs: [], price: null, branded: false, plain: true,
+      name: { hy: "Ջամբո ռուլոն", en: "Jumbo Toilet Roll" },
+      desc: { hy: "Մեծ տարողությամբ ռուլոններ լոբբիի և ռեստորանի սանհանգույցների համար, համապատասխանում են ստանդարտ դիսպենսերներին։", en: "Large-capacity rolls for lobby and restaurant restrooms; fits standard jumbo dispensers." },
+      material: { hy: "100% առաջնային թաղանթանյութ", en: "100% virgin pulp" },
+      size: { hy: "2 շերտ, 150–200 մ", en: "2 ply, 150–200 m" },
+      custom: { hy: "Դիսպենսեր՝ ըստ պահանջի", en: "Dispenser on request" } },
+
+    { id: 'facial-tissue-box', code: 'HK-TP03', cat: 'paper', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Դեմքի թղթե թաշկինակներ", en: "Facial Tissue Box" },
+      desc: { hy: "Փափուկ 2 շերտանի թաշկինակներ խորանարդ կամ հարթ տուփով՝ ձեր լոգոյով, սենյակների և ընդունարանի համար։", en: "Soft 2-ply facial tissues in a cube or flat box printed with your logo, for rooms and reception." },
+      material: { hy: "100% առաջնային թաղանթանյութ", en: "100% virgin pulp" },
+      size: { hy: "80–150 թերթ", en: "80–150 sheets" },
+      custom: { hy: "Տուփի դիզայն, լոգո", en: "Box design, logo" } },
 
     /* ---------------- DINNERWARE ---------------- */
     { id: 'starlights-irregular', code: 'HK-D01', cat: 'dinnerware', imgs: [], price: null, branded: true, plain: true,
@@ -399,6 +525,36 @@ window.CATALOG = {
       desc: { hy: 'Կոփված ապակի՝ հյութերի, կոկտեյլների և սառը սուրճի համար։', en: 'Tempered glass for juices, cocktails and iced coffee.' },
       material: { hy: 'Կոփված ապակի', en: 'Tempered glass' },
       size: { hy: '310–540 մլ', en: '310–540 ml' },
-      custom: { hy: 'Լոգո', en: 'Logo' }, }
+      custom: { hy: 'Լոգո', en: 'Logo' }, },
+
+    /* ---------------- NAPKINS ---------------- */
+    { id: 'pocket-napkins-10', code: 'HK-N01', cat: 'napkins', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Գրպանի անձեռոցիկներ, 10 հատ", en: "Pocket Napkins, 10 pcs" },
+      desc: { hy: "10 հատանոց կոմպակտ փաթեթներ՝ փափուկ 3–4 շերտանի անձեռոցիկներով և ձեր լոգոյով փաթեթին․ սենյակների, մեքենաների և ռեստորանի սեղանների համար։", en: "Compact packs of 10 soft 3–4 ply hand napkins with your logo on the pack — for rooms, cars and restaurant tables." },
+      material: { hy: "100% առաջնային թաղանթանյութ", en: "100% virgin pulp" },
+      size: { hy: "10 հատ, 21×21 սմ", en: "10 pcs, 21×21 cm" },
+      custom: { hy: "Տպված փաթեթ", en: "Printed pack" } },
+
+    { id: 'wet-wipes', code: 'HK-N02', cat: 'napkins', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Խոնավ անձեռոցիկներ", en: "Individually Wrapped Wet Wipes" },
+      desc: { hy: "Մեկական խոնավ անձեռոցիկներ փակ փաթեթում, թեթև բուրմունքով կամ առանց սպիրտի․ մատուցվում են հաշվի կամ ձեռքով ուտվող ուտեստների հետ։", en: "Single wet wipes in sealed sachets, lightly scented or alcohol-free — served with the bill or with finger food." },
+      material: { hy: "Ոչ գործվածքային նյութ (spunlace)", en: "Spunlace non-woven" },
+      size: { hy: "Փաթեթ 6×8 սմ, անձեռոցիկ 15×20 սմ", en: "Sachet 6×8 cm, wipe 15×20 cm" },
+      custom: { hy: "Տպված փաթեթ, բույր", en: "Printed sachet, fragrance" } },
+
+    { id: 'table-napkins', code: 'HK-N03', cat: 'napkins', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Սեղանի անձեռոցիկներ լոգոյով", en: "Table Napkins with Logo" },
+      desc: { hy: "Սեղանի թղթե անձեռոցիկներ՝ 2–3 շերտանի կամ airlaid «կտավի զգացողությամբ», ձեր լոգոն՝ դաջված կամ տպված անկյունում։", en: "Paper table napkins, 2–3 ply or airlaid “linen-feel”, with your logo embossed or printed in the corner." },
+      material: { hy: "Թուղթ / airlaid", en: "Tissue / airlaid paper" },
+      size: { hy: "24×24 / 33×33 / 40×40 սմ", en: "24×24 / 33×33 / 40×40 cm" },
+      custom: { hy: "Դաջում, գունավոր տպագրություն, գույն", en: "Embossing, colour print, colour" } },
+
+    { id: 'linen-table-napkins', code: 'HK-N04', cat: 'napkins', imgs: [], price: null, branded: true, plain: true,
+      name: { hy: "Բամբակե սեղանի անձեռոցիկներ", en: "Cotton Table Napkins" },
+      desc: { hy: "Բազմակի օգտագործման բամբակե կամ կտավախառն անձեռոցիկներ ֆայն դայնինգի համար՝ ասեղնագործ լոգոյով։", en: "Reusable cotton or linen-blend napkins for fine dining, with an embroidered logo." },
+      material: { hy: "Բամբակ / կտավախառն", en: "Cotton / linen blend" },
+      size: { hy: "45×45 / 50×50 սմ", en: "45×45 / 50×50 cm" },
+      care: { hy: "Լվանալ 60–90°C-ում", en: "Wash at 60–90°C" },
+      custom: { hy: "Ասեղնագործություն, գույն", en: "Embroidery, colour" } },
   ]
 };

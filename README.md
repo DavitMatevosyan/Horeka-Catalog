@@ -2,8 +2,8 @@
 
 A static catalog site (GitHub Pages) for showing hotel and restaurant managers what we supply. Armenian by default, with an English toggle.
 
-**Hotel:** daily amenities (branded or unmarked), slippers, bathrobes, towels, bedding/duvet sets
-**Restaurant:** dinnerware, cutlery, glassware
+**Hotel:** welcome boxes, daily amenities, pens & notebooks, souvenirs, mini drinks, slippers, bathrobes, towels, bedding/duvet sets, toilet paper & tissues
+**Restaurant:** dinnerware, cutlery, glassware, napkins
 
 ## Features
 - Product pages laid out like a premium product sheet: a wide photo gallery, a details row (material, size, weight, customization, care), a price box (currently "Price TBD") and an "add to request" button.
